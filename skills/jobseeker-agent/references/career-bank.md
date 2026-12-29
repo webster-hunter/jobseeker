@@ -5,10 +5,10 @@ The bank is the full record of everything the person has done. It is not a resum
 ## Process
 
 1. **Collect.** Ask for whatever exists: old resumes, LinkedIn profile (LinkedIn's "Save to PDF" works well), bio, award entries, performance reviews, reel or portfolio links, transcripts. Remind them to strip anything confidential to an employer.
-2. **Extract.** Copy `assets/career_bank_template.md` and fill it in. One fact per line, each with its own ID.
+2. **Extract.** Create the career record as `storage.md` describes, using the sections in `assets/career_bank_template.md`. One fact per line, each with its own ID.
 3. **Reconcile.** Different resume versions often disagree on dates, titles and numbers. List the conflicts and ask. Do not pick one silently.
 4. **Interview.** Fill gaps using the prompts below, no more than four questions per message. Start with the most recent job and spend most of the time there.
-5. **Play back.** Summarize the bank in under ten lines, name the thinnest areas, and deliver the file.
+5. **Play back.** Summarize the record in under ten lines and name the thinnest areas. Leave the fact IDs out of the summary.
 
 ## Fact format
 

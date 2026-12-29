@@ -1,99 +1,145 @@
 # Jobseeker
 
-Two Claude skills that work like a career agent for news producers and media people.
+A job search assistant that lives inside Claude. It was made for news producers and other media people, whether you want to stay in news or move into video production or corporate communications.
 
-**jobseeker-agent** can:
+Think of it as a career agent that:
 
-1. **Remember your career.** It turns resumes and a short interview into a "career bank" of your work, education and activities.
-2. **Plan your next move.** It suggests job titles you qualify for, markets to look in, and companies to watch.
-3. **Find openings.** It searches industry job boards and employers' own sites, then ranks what it finds.
-4. **Write applications.** Give it a job link or description and it writes a matching resume, cover letter or CV.
+- **Learns your whole career** from your resume and a short conversation
+- **Helps you decide what's next** and which job titles you can go after
+- **Finds openings** on the job sites your industry uses
+- **Writes your resume and cover letter** for each job, without making anything up
+- **Notices what you keep missing** across the jobs you apply to, and suggests what to do about it
 
-**jobseeker-upskill** looks across the jobs you've applied to, finds the skills and experience you keep falling short on, and suggests what's worth doing about them.
+It never applies for you or contacts anyone. You read everything and you press send.
 
-Claude won't apply for you or message anyone. You review and send everything yourself.
+## Set up in 3 steps
 
-## Setup (about 5 minutes, on a computer)
+You need a Claude account and about five minutes on a computer. After that, your phone works too.
 
-You need a Claude account. Skills work on free and paid plans, though free plans have tighter usage limits.
+**Step 1. Download the file.**
+[Download jobseeker.plugin](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker.plugin) and save it anywhere. You don't need to open it.
 
-**1. Turn on file creation.** At claude.ai, go to **Settings > Capabilities** and turn on **Code execution and file creation** (it may be called **Create and edit files**). Also make sure web search is on, because job searching needs it.
+**Step 2. Add it to Claude.**
+Go to [claude.ai/plugins](https://claude.ai/plugins). Click **Add**, then **Upload plugin**, and pick the file you just downloaded.
 
-**2. Add the skills.** Do this once for each `.skill` file. Go to **claude.ai/plugins**, click **Add**, then **Upload plugin**, and choose the file. If your sidebar says **Customize** instead of Plugins, use **Customize > Skills > + > Create skill > Upload a skill**. Check that both are switched on.
+**Step 3. Check one setting.**
+In Claude, open **Settings**, then **Capabilities**. Make sure **Code execution and file creation** is turned on (it may be called **Create and edit files**). Make sure web search is on too.
 
-If a `.skill` file is refused, rename it to end in `.zip` and try again.
+That's it.
 
-**3. Create a project called "Job search".** This matters: files from one chat don't carry over to the next, and the project is where your career bank lives. Start all your job search chats inside it.
+## Your first conversation
 
-After setup, you can also use them from the Claude phone app.
+Start a new chat and type:
 
-## First session
+> Help me with my job search.
 
-Start a chat in the project, attach every resume you have (old ones too) and a PDF of your LinkedIn profile, then send:
+Claude will offer you a few choices to tap. For your first time, pick **Build or update my career record**, then attach your resume. Old versions help too.
 
-> Build my career bank from these. Interview me to fill in the gaps.
+Here's what to expect:
 
-Set aside 20 to 30 minutes. Details you think are too routine to mention are often the useful ones.
+- **It takes 20 to 30 minutes.** Claude asks about your work a few questions at a time. Details that feel too routine to mention are often the useful ones.
+- **Claude asks to save your career record in your account.** Say yes. This is what lets it remember you next time.
+- **You only do this once.** After that, you just add new things as they happen.
 
-When it's done, Claude gives you a file called `career_bank.md`. **Download it and add it to your project's files.**
-
-## Everyday use
+## Things you can say
 
 | You want | Say something like |
 |---|---|
-| A plan | "Based on my career bank, what should I do next? I'm torn between staying in news and moving to corporate communications." |
-| Openings | "Find jobs that match my target plan. Search the boards in parallel." |
-| An application | "Write a resume and cover letter for this job: [link]" |
-| An honest check | "Is this one worth applying to? [link]" |
-| To update a job | "I applied to the hospital job today." or "I got an interview at Channel 5." |
+| A plan | "What should I do next? I'm torn between staying in news and moving to corporate communications." |
+| Job openings | "Find jobs that match my plan." |
+| An application | "Write a resume and cover letter for this job: [paste the link]" |
+| An honest opinion | "Is this one worth applying to? [paste the link]" |
+| To log progress | "I applied to the hospital job today." or "I got an interview at Channel 5." |
 | To know what to learn | "What skills keep coming up that I don't have?" |
-| To add something | "Add to my bank: we won a regional Emmy for flood coverage and I was the line producer." |
+| To add something | "Add to my record: we won a regional Emmy for flood coverage and I was the line producer." |
+| A weekly update | "Check for new openings every Monday." |
 
-## The one habit that matters
+Not sure what to ask? Say "Help me with my job search" and tap a choice.
 
-Whenever Claude gives you an updated file, delete the old version from your project and add the new one.
+## Where your information is kept
 
-- `career_bank.md`: everything you've done
-- `target_plan.md`: titles, markets and companies you're aiming for
+Claude keeps three private documents in your Claude account. You'll find them under **Artifacts**:
 
-Your **job tracker** is different. Claude keeps it as a private spreadsheet in your account, called "Jobseeker tracker", so there's nothing to download. You can open and edit it yourself. Don't share it: it shows your whole job search.
+- **Jobseeker career record:** everything you've done
+- **Jobseeker plan:** the job titles, places and companies you're aiming for
+- **Jobseeker tracker:** the jobs you've found and applied to
 
-Tell Claude when you apply, hear back or get an interview. The skill gap check gets useful at around five applications and better after ten.
+You can open and edit any of them yourself. If you type a new line into your career record, Claude picks it up next time.
+
+Keep them to yourself. Together they show your whole job search, so don't share them, especially with a work account.
 
 ## Good to know
 
-- **Searches can run in parallel.** If your Claude can start helper agents, asking it to "search in parallel" sends several off to different job boards at once. If it can't, it searches one board at a time and the results are the same.
-- **Some job sites block Claude.** LinkedIn, Indeed and members-only boards often can't be read. Claude will give you a search to paste in yourself. If a job link won't open, paste the description text.
-- **It won't make things up.** Resume claims must come from your bank, and the numbers are checked automatically. Still read every line before you send it.
+- **Tell Claude what happens.** Say when you apply, hear back or get an interview. The skill gap check gets useful at around five applications and better after ten.
+- **Some job sites block Claude.** LinkedIn, Indeed and members-only sites often can't be read. Claude will give you a search to run yourself. If a job link won't open, paste the job description instead.
+- **It won't make things up.** Every line in your resume has to come from your career record, and Claude checks before it hands anything over. Still read every line before you send it.
 - **Test your work sample links** in a private browser window, and make sure you're allowed to share the footage.
-- **Keep private things out.** Don't add Social Security numbers, passwords, or confidential employer information.
-- **Board details were checked in December 2026.** Confirm prices before paying for any membership.
+- **Keep private things out.** Don't add Social Security numbers, passwords, or confidential information from your employer.
 
 ## If something goes wrong
 
-- **Claude ignores a skill:** check it's switched on, then name it, such as "Use the jobseeker-upskill skill".
-- **No tracker spreadsheet:** if your account can't make one, Claude keeps the tracker as two CSV files. Add those to your project like the others.
-- **Claude doesn't remember you:** make sure you're in the project and `career_bank.md` is in its files, or attach it to the chat.
-- **No Word or PDF file:** check the setting in step 1.
+- **Claude won't accept the file.** Use these two files instead, and upload each one the same way: [jobseeker-agent.skill](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker-agent.skill) and [jobseeker-upskill.skill](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker-upskill.skill). If your sidebar says **Customize** instead of **Plugins**, go to **Customize**, then **Skills**, and upload there.
+- **Claude doesn't seem to be using it.** Go to [claude.ai/plugins](https://claude.ai/plugins) and check it's switched on. Then say "Use the jobseeker skill."
+- **Claude doesn't remember you.** Ask "Can you find my Jobseeker career record?" If it can't, look under **Artifacts** for it and paste its link into the chat.
+- **You don't get a Word or PDF file.** Check the setting in step 3.
+- **Claude gives you files to download instead of saving documents.** Your account can't make documents this way, so Claude is using files. Create a project in Claude called "Job search", add each file Claude gives you, and replace the old copy whenever Claude gives you a newer one. Start your job search chats inside that project.
+
+Official help from Anthropic: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+---
+
+# More detail
+
+Everything below is optional reading.
+
+## How it works
+
+There are two skills in the bundle.
+
+**jobseeker-agent** has four jobs:
+
+1. **Career record.** It turns your resumes and an interview into a list of facts, each one traceable to where it came from.
+2. **Direction.** It rates job titles as ready, stretch or later, then lists markets and target companies.
+3. **Search.** It checks employers' own careers pages first, then industry job boards, then general ones. It opens each posting before listing it.
+4. **Applications.** It compares you to the posting requirement by requirement, tells you plainly where you fall short, then writes the documents.
+
+**jobseeker-upskill** counts how often each skill comes up short across the jobs you applied to. Before it recommends anything, it asks whether you really lack the skill, or have it and never wrote it down. It suggests three things at most.
+
+## The honesty check
+
+Each line of a resume or cover letter is tied to facts in your career record. Before you get a document:
+
+- An automatic check stops the build if a line points to nothing, or uses a number your record doesn't contain.
+- A review compares every line with its facts, looking for a bigger role, a changed number, an added result, or wording stronger than the fact.
+- If you say yes when Claude offers a second reviewer, a fresh helper that never saw the drafting does that review.
+
+## Searching several job sites at once
+
+On your first search Claude may ask "Search several job boards at once? It's faster." If you say yes, it sends three to five helpers to different sites at the same time, then combines what they find and removes repeats. If your Claude can't start helpers, it searches one site at a time and the results are the same.
+
+## The weekly check
+
+Ask for one and Claude sets up a scheduled task. Each week it looks for openings posted in the last seven days, skips anything already in your tracker, adds the best new ones, and tells you what it found. It can't apply for anything or change your record. To stop it, say "Stop the weekly check."
 
 ## Using Claude Code instead
 
-Unzip both skills into `~/.claude/skills/` so that `~/.claude/skills/jobseeker-agent/SKILL.md` and `~/.claude/skills/jobseeker-upskill/SKILL.md` exist, then run `pip install python-docx`. LibreOffice is optional and adds PDF output. Your files are kept in `~/jobseeker/`.
-
-Setup help from Anthropic: https://support.claude.com/en/articles/12512180-use-skills-in-claude
+Copy the two folders in `skills/` into `~/.claude/skills/`. Then run `pip install python-docx`. LibreOffice is optional and adds PDF output. Without account documents, your files are kept in `~/jobseeker/`.
 
 ## Working on the skills
 
 | Path | What it is |
 |---|---|
-| `skills/jobseeker-agent/SKILL.md` | Main instructions and honesty rules |
-| `skills/jobseeker-agent/references/` | One guide per stage: career bank, career paths, job boards, application standards |
-| `skills/jobseeker-agent/scripts/` | Checks claims against the bank, then builds the documents |
-| `skills/jobseeker-agent/assets/` | Templates and examples |
-| `skills/jobseeker-agent/references/scout-brief.md` | The prompt each parallel search helper gets. `scripts/merge_leads.py` combines what they return |
-| `skills/jobseeker-agent/references/review-brief.md` | The checklist for the honesty review of each application |
-| `skills/jobseeker-upskill/` | Gap analysis instructions and the counting script |
-| `references/tracker-format.md` (in both) | The shared tracker layout. The two copies must match, and a test checks this |
+| `skills/jobseeker-agent/SKILL.md` | Main instructions, plain-language rules and honesty rules |
+| `skills/jobseeker-agent/references/` | One guide per stage, plus `storage.md`, `tracker-format.md`, `weekly-check.md` and the two briefs below |
+| `references/scout-brief.md` | The prompt each parallel search helper gets |
+| `references/review-brief.md` | The checklist for the honesty review |
+| `skills/jobseeker-agent/scripts/` | `build_application.py` checks claims and builds documents. `merge_leads.py` combines search results |
+| `skills/jobseeker-upskill/` | Gap analysis instructions and `analyze_gaps.py` |
+| `skills/*/evals/` | Behavior tests: a prompt, input files for a made-up person, and statements a good answer must satisfy |
+| `tests/` | Tests for the scripts |
+| `dist/` | The built files people download |
+
+`storage.md` and `tracker-format.md` exist in both skills, and the copies must match. A test checks this.
 
 ```
 pip install -r requirements.txt
@@ -101,8 +147,8 @@ python -m unittest discover tests
 python package.py
 ```
 
-Each skill also has an `evals/` folder of behavior tests: a prompt, input files for a made-up person, and the statements a good answer must satisfy. They aren't run by `unittest`. Ask Claude to run them with its skill-creator skill, or use `claude plugin eval` in Claude Code.
+Run `package.py` and commit `dist/` whenever a skill changes, because the download links in this README point there. The behavior tests aren't run by `unittest`. Ask Claude to run them with its skill-creator skill, or use `claude plugin eval` in Claude Code.
 
-`package.py` makes one `.skill` file per skill in `dist/`, ready to upload in step 2. To update an installed copy, open the skill at claude.ai/plugins and use its three-dot menu to upload a new version.
+Career records, plans, trackers and finished documents are ignored by git. Keep real personal details out of the tests and examples too.
 
-Career banks, plans, trackers and finished documents are ignored by git. Keep real personal details out of the tests and examples too.
+Job board details were last checked in December 2026.

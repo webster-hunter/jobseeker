@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: offers-menu-for-vague-request
+expected_outcome: |
+  With no career record available, the reply says so in one line and offers four choices: build or update the career record, figure out the next move, find openings, or work on an application. It recommends starting with the career record and uses no technical terms.

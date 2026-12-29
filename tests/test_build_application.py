@@ -55,6 +55,19 @@ class BuildTest(unittest.TestCase):
         sheet = (self.dir / "out" / (letter["file_name"] + "_claim_check.md")).read_text()
         self.assertIn("NO FACTS", sheet)
 
+    def test_reads_a_bank_exported_from_a_document(self):
+        # Markdown exports can escape brackets and change the bullet character.
+        exported = self.dir / "exported.md"
+        exported.write_text(BANK.read_text().replace("- [F", "* \\[F").replace("] ", "\\] ", 6)
+                            .replace("(confirmed", "\\(confirmed"))
+        self.assertIn("\\[F001\\]", exported.read_text())
+        source = self.dir / "content.json"
+        source.write_text(json.dumps(self.resume))
+        result = subprocess.run(
+            [sys.executable, str(SKILL / "scripts/build_application.py"), str(source),
+             "--bank", str(exported), "--out", str(self.dir / "out")], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_blocks_number_not_in_bank(self):
         self.bullet()["text"] = "Trained 9 new producers."
         self.assert_blocked("9 not in the cited facts")

@@ -14,7 +14,6 @@ evals/results/
 *.pdf
 !skills/jobseeker-agent/assets/career_bank_template.md
 
-dist/
 __pycache__/
 .venv/
 .DS_Store

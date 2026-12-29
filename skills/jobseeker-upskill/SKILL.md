@@ -9,8 +9,7 @@ One posting's gap is noise. The same gap in six postings is a decision to make. 
 
 ## 1. Load the data
 
-- **Tracker:** read `references/tracker-format.md`, then find the "Jobseeker tracker" Sheet among the user's artifacts, or `applications.csv` and `requirements.csv`.
-- **Career bank:** `career_bank.md`, from attachments, project files or `~/jobseeker/`.
+Read `references/storage.md` first. It says where the job tracker and the career record live and how to find them. `references/tracker-format.md` has the tracker's layout.
 
 Say in one line what you found: how many applications, over what dates.
 
@@ -29,7 +28,7 @@ Ratings were made on the day of each application, so they can be out of date.
 
 ## 3. Count
 
-Export the two sheets as CSV with their header rows, then run:
+Make fresh working copies of the two tracker sheets, as `storage.md` describes, then run:
 
 ```
 python scripts/analyze_gaps.py applications.csv requirements.csv
@@ -89,6 +88,10 @@ Keep it short, in this order:
 5. **What this rests on:** number of jobs, how many were left out, and the dates covered.
 
 Then offer to add the recommendations to the "Upskill plan" sheet of the tracker. On later runs, read that sheet first and ask how those items went.
+
+## Talking with the user
+
+Assume the user is not technical and is reading on a phone. Say "your job tracker" and "your career record". Keep file names, script names, fact IDs and error text out of replies unless they ask how it works. Offer choices as tap-to-answer questions when you can.
 
 ## Honesty rules
 

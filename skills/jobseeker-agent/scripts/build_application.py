@@ -13,7 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-FACT = re.compile(r"^\s*[-*]\s*\[(F\d{3,})\]\s*(.+?)\s*$")
+FACT = re.compile(r"^\s*(?:[-*+\u2022]\s*)?\[(F\d{3,})\]\s*(.+?)\s*$")
+ESCAPE = re.compile(r"\\([\[\]()_*.;#~-])")  # Markdown exports escape these
 STATUS = re.compile(r"\((confirmed|unverified)\b[^()]*\)\s*$", re.I)
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 WORDS = {w: str(n) for n, w in enumerate(
@@ -28,7 +29,7 @@ def fail(message):
 def load_bank(path):
     facts = {}
     for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
-        match = FACT.match(line)
+        match = FACT.match(ESCAPE.sub(r"\1", line))
         if not match:
             continue
         fact_id, body = match.groups()

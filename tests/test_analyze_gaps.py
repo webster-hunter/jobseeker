@@ -54,10 +54,11 @@ class AnalyzeTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("missing column(s): status", result.stderr)
 
-    def test_tracker_format_copies_match(self):
-        copies = [ROOT / "skills" / s / "references/tracker-format.md"
-                  for s in ("jobseeker-agent", "jobseeker-upskill")]
-        self.assertEqual(copies[0].read_text(), copies[1].read_text())
+    def test_shared_reference_copies_match(self):
+        for name in ("tracker-format.md", "storage.md"):
+            copies = [ROOT / "skills" / s / "references" / name
+                      for s in ("jobseeker-agent", "jobseeker-upskill")]
+            self.assertEqual(copies[0].read_text(), copies[1].read_text(), name)
 
 
 if __name__ == "__main__":

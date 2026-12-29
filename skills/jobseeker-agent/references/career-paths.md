@@ -8,7 +8,7 @@ Have a real conversation first, then write the plan. The user should recognize t
 2. **Discuss.** Useful questions: What is pushing you out, and what is pulling you elsewhere? Would a better shift or station fix it, or is it the work itself? Would you take a step back in title or pay for the right change?
 3. **Research the current market live.** Pay, demand and ownership change every year. Search for them and give the date with each figure. Do not rely on this file or on memory for numbers.
 4. **Propose lanes**, usually two or three, and recommend one.
-5. **Write** `target_plan.md` in the format below once they agree.
+5. **Write** the plan in the format below once they agree, stored as `storage.md` describes.
 
 ## Titles by lane
 
@@ -67,7 +67,7 @@ Do not overtranslate. "Managed" implies direct reports unless it says what was m
 
 Common gaps to raise early when moving to communications: long-range campaign planning, measurement against business goals, approval chains and stakeholder review, and representing an organization's position instead of questioning it.
 
-## target_plan.md format
+## Plan format
 
 ```
 # Target plan

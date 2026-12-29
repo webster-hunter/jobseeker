@@ -45,14 +45,14 @@ Search is the stage that can run in parallel. Each source can be searched withou
 
 ### 1. Plan
 
-Take titles, markets, companies and search terms from `target_plan.md`. If there is no plan, ask for title, place and any deal breakers. List the sources: target companies' careers pages, the niche boards for their lanes, sector boards, and general boards.
+Take titles, markets, companies and search terms from the plan. If there is no plan, ask for title, place and any deal breakers. List the sources: target companies' careers pages, the niche boards for their lanes, sector boards, and general boards.
 
 ### 2. Choose a mode
 
 - **Parallel:** you have a tool for starting subagents and three or more sources to cover.
 - **Sequential:** anything else. Follow the Method in `scout-brief.md` yourself, source by source, and record results in the same JSON format so step 5 still works.
 
-Some sessions start subagents only when the user asks for them. If yours does and they have not asked, search sequentially and mention once that they can ask for a parallel search.
+Some sessions start subagents only when the user asks for them. If yours does and they have not asked, ask once per conversation, as a tap-to-answer question if you can: "Search several job boards at once? It's faster." Offer "Yes, search several at once" and "No, one at a time". A yes counts as asking. Do not make them learn a phrase for it.
 
 A single company or board is not worth splitting. Starting scouts has a cost, and it pays back only across several sources.
 
@@ -110,6 +110,10 @@ Then recommend which one to apply to first.
 ## Red flags
 
 Pay or bank details requested up front, interviews only by text chat, a personal email domain, a role that does not exist on the employer's site, vague pay with high-pressure language, or unpaid "test" work that looks like real production.
+
+## After a search
+
+If the user found the search useful and has no weekly check yet, offer one. `weekly-check.md` has the offer and the setup.
 
 ## Tracking
 

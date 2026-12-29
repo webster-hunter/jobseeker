@@ -2,16 +2,7 @@
 
 One tracker is shared by two skills. `jobseeker-agent` adds jobs and their requirements. `jobseeker-upskill` reads them to find patterns. Both skills carry an identical copy of this file.
 
-## Where it lives
-
-Use the first option this session supports:
-
-1. **A Claude Sheet** (an artifact made from the Sheets type), titled "Jobseeker tracker". Preferred, because it stays in the user's account, any later chat can find it, and they can edit it by hand. List their artifacts to find an existing one before creating another. Follow the Sheets type's own instructions to read and write cells.
-2. **Two files**, `applications.csv` and `requirements.csv`, in the project files, or in `~/jobseeker/` in Claude Code. The user has to save updated copies.
-
-The tracker shows pay, rejections and an active job search. It starts private: remind the user once not to share it, especially with a work account.
-
-If both a Sheet and files exist, ask which is current. Never overwrite cells the user edited by hand without saying so.
+`storage.md` says where the tracker lives and how to find or create it. If the user edited cells by hand, keep their edits.
 
 ## Sheet 1: Applications (one row per job)
 
@@ -46,7 +37,7 @@ When a job moves from interview to rejected, write "reached interview" in Notes 
 | Type | `required` or `preferred` |
 | Kind | `skill`, `tool`, `experience` or `credential` |
 | Rating | `strong`, `partial` or `gap`, judged against the career bank |
-| Evidence | Career bank fact IDs, or what is missing |
+| Evidence | A few plain words, then career bank fact IDs in brackets. Or what is missing |
 | Posting wording | The requirement in a few of the posting's own words |
 
 - Log every distinct requirement, including the ones the user meets. Without those, nobody can tell how often a skill is asked for.

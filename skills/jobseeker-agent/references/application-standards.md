@@ -7,7 +7,7 @@
 3. **Check the norms.** Use the table below, then run a quick search for that employer or sector. The posting's own instructions always win.
 4. **Show a fit check before drafting:**
 
-   | Requirement | Evidence (fact IDs) | Strength: strong, partial or gap |
+   | Requirement | Your evidence, in plain words | Strength: strong, partial or gap |
    |---|---|---|
 
    Say plainly whether it is worth applying. Ask about partials and gaps, since the user often has unrecorded experience. Add the answers to the bank.
@@ -66,10 +66,12 @@ Write the content as JSON, then run the builder from the skill folder. It checks
 python scripts/build_application.py resume.json --bank career_bank.md --out output/
 ```
 
+`career_bank.md` here is a fresh working copy of the career record, made as `storage.md` describes.
+
 It needs `python-docx` (`pip install python-docx` if missing). See `assets/example_resume.json` and `assets/example_letter.json` for the format. Set `"type"` to `resume`, `cv` or `letter`.
 
 - `refs` lists the fact IDs behind each claim. Every bullet, summary and letter paragraph needs them. For text that makes no claim about the user, such as why the employer appeals, use `"refs": ["none"]`.
-- The build stops if an ID is missing or unverified, or if a number in the text is not in the cited facts. Fix the text or ask the user. Do not mark something `none` to get past the check.
+- The build stops if an ID is missing or unverified, or if a number in the text is not in the cited facts. Fix the text or ask the user, in plain words: what you need, not what failed. Do not mark something `none` to get past the check.
 - The check only covers IDs and digits. It cannot tell if the wording overstates a fact. That is what the claim review is for.
 
 Name files `Lastname_Firstname_Company_Resume`. Use `"file_name"` in the JSON.
@@ -83,7 +85,7 @@ Whoever drafted a line is the worst judge of whether it overstates, so this is a
 - **Independent review:** if you have a tool for starting subagents and the user has asked for an independent check, start one reviewer. Its prompt is `review-brief.md` pasted in full, followed by the claim check sheet. Send nothing else: no conversation, no posting, no bank. A reviewer that never saw the drafting has no stake in the wording.
 - **Otherwise:** do the review yourself as its own pass, before looking at layout. Go down the sheet row by row with the checks in `review-brief.md`.
 
-In sessions that start subagents only on request, offer the independent review once, on the first application in a conversation: "Want a second reviewer to check this against your record before you send it?" A yes counts as asking.
+In sessions that start subagents only on request, offer the independent review once, on the first application in a conversation: "Want a second reviewer to check this against your record before you send it?" Make it a tap-to-answer question if you can. A yes counts as asking.
 
 Fix every finding, or take it to the user if only they can settle it, then rebuild and review the changed lines again. Never deliver with an open finding. Tell the user in one line that the claims were checked and how.
 
