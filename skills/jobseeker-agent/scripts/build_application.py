@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Check an application against the career bank, then build .docx, .txt, .pdf and a claim check sheet.
 
-Usage: python build_application.py content.json --bank career_bank.md --out output/
+Usage: python build_application.py content.json --bank experience.json facts.json skills.json --out output/
+       python build_application.py content.json --bank career_bank.md --out output/
+
+The .json files are the tracker page's collections: a JSON array, or one JSON object per line.
 Exit codes: 0 built, 1 claim check failed, 2 bad input.
 """
 import argparse
@@ -13,7 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-FACT = re.compile(r"^\s*(?:[-*+\u2022]\s*)?\[(F\d{3,})\]\s*(.+?)\s*$")
+FACT = re.compile(r"^\s*(?:[-*+\u2022]\s*)?\[([FES]\d{3,})\]\s*(.+?)\s*$")
 ESCAPE = re.compile(r"\\([\[\]()_*.;#~-])")  # Markdown exports escape these
 STATUS = re.compile(r"\((confirmed|unverified)\b[^()]*\)\s*$", re.I)
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -26,24 +29,57 @@ def fail(message):
     sys.exit(2)
 
 
-def load_bank(path):
+def read_records(path):
+    """Yield (id, status, text) from one of the tracker page's collections."""
+    text = path.read_text(encoding="utf-8-sig").strip()
+    try:
+        found = json.loads(text) if text.startswith("[") else [json.loads(x) for x in text.splitlines() if x.strip()]
+    except json.JSONDecodeError as error:
+        fail(f"{path} is not valid JSON: {error}")
+    for item in found:
+        data = item.get("data") if isinstance(item.get("data"), dict) else item
+        if data.get("removed"):
+            continue
+        record, status = str(item.get("id") or ""), str(data.get("status") or "missing").lower()
+        if re.fullmatch(r"F\d{3,}", record):
+            body = data.get("text")
+        elif re.fullmatch(r"E\d{3,}", record):
+            dates = " to ".join(str(data[k]) for k in ("start", "end") if data.get(k))
+            body = ", ".join(str(x) for x in (data.get("title"), data.get("org"), data.get("location"), dates) if x)
+        elif re.fullmatch(r"S\d{3,}", record):
+            body = ". ".join(str(x) for x in (data.get("name"), f"Level: {data.get('level') or 'not stated'}", data.get("note")) if x)
+            if status == "confirmed" and str(data.get("level")).lower() == "learning":
+                status = "learning"
+        else:
+            fail(f"{path}: '{record}' is not an experience, detail or skill ID")
+        yield record, status, " ".join(str(body or "").split())
+
+
+def load_bank(paths):
     facts = {}
-    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+    for path in paths:
+        if path.suffix.lower() in (".md", ".markdown"):
+            found = read_markdown(path)
+        else:
+            found = read_records(path)
+        for record, status, text in found:
+            if record in facts:
+                fail(f"{record} appears twice in the bank. IDs must be unique.")
+            facts[record] = {"text": text, "status": status}
+    if not facts:
+        fail("No facts found in the bank. Expected the tracker page's data, or lines like '- [F001] ... (confirmed; source)'.")
+    return facts
+
+
+def read_markdown(path):
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         match = FACT.match(ESCAPE.sub(r"\1", line))
         if not match:
             continue
         fact_id, body = match.groups()
-        if fact_id in facts:
-            fail(f"{fact_id} appears twice in the bank (line {number}). IDs must be unique.")
         status = STATUS.search(body)
-        facts[fact_id] = {
-            # The source note is dropped so its digits cannot vouch for a claim.
-            "text": body[:status.start()] if status else body,
-            "status": status.group(1).lower() if status else "missing",
-        }
-    if not facts:
-        fail(f"No facts found in {path}. Expected lines like '- [F001] ... (confirmed; source)'.")
-    return facts
+        # The source note is dropped so its digits cannot vouch for a claim.
+        yield fact_id, status.group(1).lower() if status else "missing", body[:status.start()] if status else body
 
 
 def numbers(text, spelled=False):
@@ -86,6 +122,8 @@ def check(doc, facts):
         for ref in refs:
             if ref not in facts:
                 problems.append(f"{label}: {ref} is not in the bank")
+            elif facts[ref]["status"] == "learning" and re.search(r"\b(learning|studying|in progress)\b", text, re.I):
+                source += " " + facts[ref]["text"]
             elif facts[ref]["status"] != "confirmed":
                 problems.append(f"{label}: {ref} is {facts[ref]['status']}, not confirmed")
             else:
@@ -251,11 +289,11 @@ def build_pdf(docx_path, out_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("content", type=Path)
-    parser.add_argument("--bank", type=Path, required=True)
+    parser.add_argument("--bank", type=Path, nargs="+", required=True)
     parser.add_argument("--out", type=Path, default=Path("output"))
     args = parser.parse_args()
 
-    for path in (args.content, args.bank):
+    for path in (args.content, *args.bank):
         if not path.is_file():
             fail(f"File not found: {path}")
     try:

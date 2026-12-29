@@ -13,7 +13,9 @@ class PackageTest(unittest.TestCase):
         before = {p.name: p.read_bytes() for p in (ROOT / "dist").glob("*")}
         subprocess.run([sys.executable, str(ROOT / "package.py")], check=True, capture_output=True)
         after = {p.name: p.read_bytes() for p in (ROOT / "dist").glob("*")}
-        self.assertEqual(before, after, "dist/ was out of date. It has been rebuilt: commit it.")
+        # Compare names only: a diff of two zip files takes minutes to print.
+        stale = sorted(n for n in before.keys() | after.keys() if before.get(n) != after.get(n))
+        self.assertEqual(stale, [], "dist/ was out of date. It has been rebuilt: commit it.")
 
     def test_plugin_holds_both_skills_and_no_test_data(self):
         names = zipfile.ZipFile(ROOT / "dist" / "jobseeker.plugin").namelist()

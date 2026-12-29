@@ -5,12 +5,14 @@ The bank is the full record of everything the person has done. It is not a resum
 ## Process
 
 1. **Collect.** Ask for whatever exists: old resumes, LinkedIn profile (LinkedIn's "Save to PDF" works well), bio, award entries, performance reviews, reel or portfolio links, transcripts. Remind them to strip anything confidential to an employer.
-2. **Extract.** Create the career record as `storage.md` describes, using the sections in `assets/career_bank_template.md`. One fact per line, each with its own ID.
+2. **Extract.** Create the career record as `storage.md` describes. Each job, course, activity and award is one entry, each thing they did is one fact under it, and each skill or tool is one item.
 3. **Reconcile.** Different resume versions often disagree on dates, titles and numbers. List the conflicts and ask. Do not pick one silently.
 4. **Interview.** Fill gaps using the prompts below, no more than four questions per message. Start with the most recent job and spend most of the time there.
-5. **Play back.** Summarize the record in under ten lines and name the thinnest areas. Leave the fact IDs out of the summary.
+5. **Play back.** Summarize the record in under ten lines and name the thinnest areas. Leave the IDs out of the summary. Tell them they can fix or add anything themselves in the Experience and Skills tabs.
 
 ## Fact format
+
+The rules on facts apply wherever the record lives. The layout below is for the file version.
 
 ```
 - [F014] Produced the weekday 5 p.m. newscast, 30 minutes, solo producer (confirmed; user interview)
@@ -60,4 +62,4 @@ Pick what fits. The aim is to surface things people forget because they were rou
 
 ## Updating
 
-Add new facts, and mark superseded ones by editing the line in place under the same ID. Update the "Last updated" line. Never delete a fact without the user's agreement.
+Add new facts, and correct old ones in place under the same ID. Never delete a fact without the user's agreement.

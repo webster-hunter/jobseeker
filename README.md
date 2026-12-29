@@ -38,7 +38,7 @@ Claude will offer you a few choices to tap. For your first time, pick **Build or
 Here's what to expect:
 
 - **It takes 20 to 30 minutes.** Claude asks about your work a few questions at a time. Details that feel too routine to mention are often the useful ones.
-- **Claude asks to save your career record in your account.** Say yes. This is what lets it remember you next time.
+- **Claude asks to keep your career record on a private page in your account.** Say yes. This is what lets it remember you next time.
 - **You only do this once.** After that, you just add new things as they happen.
 
 ## Things you can say
@@ -58,24 +58,24 @@ Not sure what to ask? Say "Help me with my job search" and tap a choice.
 
 ## Where your information is kept
 
-Claude keeps three private things in your Claude account. You'll find them under **Artifacts**:
+Claude keeps two private things in your Claude account. You'll find them under **Artifacts**:
 
-- **Jobseeker career record:** everything you've done
 - **Jobseeker plan:** the job titles, places and companies you're aiming for
-- **Jobseeker tracker:** a page showing the jobs you've found and applied to
+- **Jobseeker tracker:** a page with your jobs, experience and skills
 
-You can open and edit any of them yourself. If you type a new line into your career record, Claude picks it up next time.
+You can open and edit both yourself, and Claude picks up your changes.
 
 Keep them to yourself. Together they show your whole job search, so don't share them, especially with a work account.
 
-## Your job tracker page
+## Your page
 
-Say "Set up my job tracker" and Claude makes a page you can open any time. No typing needed:
+Claude makes your page when it builds your career record. Or say "Set up my job tracker." It has five tabs:
 
-- **Tap a job** to say where it stands: applied, interview, offer and so on.
-- **Add a next step or a note** right on the card.
-- **Skill gaps** shows what employers keep asking for that you don't have yet.
-- **To learn** keeps track of what Claude suggested.
+- **Jobs:** tap one to say where it stands (applied, interview, offer) or add a next step.
+- **Experience:** your jobs, education and activities. Tap one to fix it or add something you did. Anything marked **Please check** needs a yes from you before Claude will use it.
+- **Skills:** add a skill, say how well you know it, or remove it.
+- **Gaps:** what employers keep asking for that you don't have yet. If you do have it, press **I have this one**.
+- **To learn:** what Claude suggested, and how it's going.
 
 Claude sees whatever you change, and you see whatever Claude adds.
 
@@ -93,7 +93,7 @@ Claude sees whatever you change, and you see whatever Claude adds.
 
 - **Claude won't accept the file.** Use these two files instead, and upload each one the same way: [jobseeker-agent.skill](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker-agent.skill) and [jobseeker-upskill.skill](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker-upskill.skill). If your sidebar says **Customize** instead of **Plugins**, go to **Customize**, then **Skills**, and upload there.
 - **Claude doesn't seem to be using it.** Go to [claude.ai/plugins](https://claude.ai/plugins) and check it's switched on. Then say "Use the jobseeker skill."
-- **Claude doesn't remember you.** Ask "Can you find my Jobseeker career record?" If it can't, look under **Artifacts** for it and paste its link into the chat.
+- **Claude doesn't remember you.** Ask "Can you find my Jobseeker tracker?" If it can't, look under **Artifacts** for it and paste its link into the chat.
 - **You don't get a Word or PDF file.** Check the setting in step 3.
 - **Claude gives you files to download instead of saving documents.** Your account can't make documents this way, so Claude is using files. Create a project in Claude called "Job search", add each file Claude gives you, and replace the old copy whenever Claude gives you a newer one. Start your job search chats inside that project.
 

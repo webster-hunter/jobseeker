@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobseeker tracker</title>
-<meta name="claude:search" content="A personal job search tracker. Jobs appear as cards grouped by where each one stands: saved, working on it, applied, interview, offer or closed. Tap a card to update where it stands, set a next step or add notes. A second view counts which skills keep coming up short across applications, and a third lists what to learn next. Also called a job board, application tracker or job pipeline.">
-<meta name="jobseeker-tracker-version" content="1">
+<meta name="claude:search" content="A personal job search tracker and career record. Jobs appear as cards grouped by where each one stands. Tap a card to update it. Other views hold work experience and skills, which can be added to and edited, count the skills that keep coming up short, and list what to learn next. Also called a job board, application tracker or job pipeline.">
+<meta name="jobseeker-tracker-version" content="2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
 <style>
 /* Layout idea: one narrow column of cards, grouped by where each job stands, read top to bottom on a phone. */
@@ -27,8 +27,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:16px}
 header h1{font:600 1.5rem/1.2 var(--label);margin:0;text-wrap:balance}
 #summary{color:var(--muted);margin:4px 0 0;font-variant-numeric:tabular-nums}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font:500 1rem var(--label);color:var(--muted);cursor:pointer}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 9px;font:500 1rem var(--label);color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 #notice{margin:0;padding:10px 12px;border-radius:8px;background:var(--tint);color:var(--ink)}
 #install{margin-top:10px}
@@ -37,13 +37,15 @@ header h1{font:600 1.5rem/1.2 var(--label);margin:0;text-wrap:balance}
 </style>
 <div class="wrap">
   <header>
-    <h1>Job tracker</h1>
+    <h1>My job search</h1>
     <p id="summary">Loading your jobs…</p>
     <button id="install" class="btn" type="button" hidden>Put this on my computer</button>
   </header>
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" id="tab-jobs" data-tab="jobs" aria-selected="true">Jobs</button>
-    <button role="tab" id="tab-gaps" data-tab="gaps" aria-selected="false">Skill gaps</button>
+    <button role="tab" id="tab-experience" data-tab="experience" aria-selected="false">Experience</button>
+    <button role="tab" id="tab-skills" data-tab="skills" aria-selected="false">Skills</button>
+    <button role="tab" id="tab-gaps" data-tab="gaps" aria-selected="false">Gaps</button>
     <button role="tab" id="tab-plan" data-tab="plan" aria-selected="false">To learn</button>
   </nav>
   <p id="notice" role="status" hidden></p>
@@ -97,6 +99,12 @@ details.add form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .gap-row.emerging .bar i{background:var(--warn)}.gap-row.oneoff .bar i{background:var(--muted)}
 .gap-row small,.hint{color:var(--muted)}
 .hint{margin:0}
+.fact{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fact .choices{justify-content:flex-end}
+.facts-list{display:flex;flex-direction:column;gap:10px}
+.btn.quiet{border-color:transparent;background:none;color:var(--muted);padding:6px 8px}
+.btn.quiet.sure{color:var(--crit);font-weight:600}
+form.stack{display:flex;flex-direction:column;gap:10px}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .filters label{display:flex;gap:6px;align-items:center}
 .filters select{width:auto}
@@ -180,10 +188,16 @@ function computeGaps(jobs, options) {
                 ["saved", "Saved"], ["closed", "Closed"]];
   var RATING_LABEL = { strong: ["You have it", "good"], partial: ["Partly", "warn"], gap: ["Missing", "crit"] };
   var PLAN_STATUS = [["suggested", "Suggested"], ["in progress", "In progress"], ["done", "Done"], ["dropped", "Dropped"]];
-  var TABS = ["jobs", "gaps", "plan"];
+  var TABS = ["jobs", "experience", "skills", "gaps", "plan"];
+  var KINDS = [["job", "Jobs"], ["freelance", "Freelance and side work"], ["education", "Education and training"],
+               ["activity", "Volunteering and activities"], ["award", "Awards"]];
+  var KIND_ONE = { job: "Job", freelance: "Freelance", education: "Education", activity: "Activity", award: "Award" };
+  var LEVELS = [["learning", "Learning it"], ["comfortable", "Comfortable"], ["strong", "Strong"]];
+  var SKILL_GROUPS = ["Newsroom", "Editing", "Shooting", "Graphics", "Writing", "Digital", "People", "Languages", "Other"];
 
-  var state = { tab: "jobs", open: {}, jobs: [], plan: [], loaded: false, live: false, canSave: true, dirty: false,
-                lane: "", includePassed: false, draft: { title: "", company: "", link: "" } };
+  var state = { tab: "jobs", open: {}, jobs: [], plan: [], experience: [], facts: [], skills: [], about: null,
+                loaded: false, live: {}, focusNext: "", canSave: true, dirty: false,
+                lane: "", includePassed: false, draft: { title: "", company: "", link: "" }, drafts: {} };
   var db = null, writes = {};
   var view = document.getElementById("view"), notice = document.getElementById("notice");
 
@@ -350,6 +364,7 @@ function computeGaps(jobs, options) {
   function addForm() {
     var form = el("form", { onsubmit: function (e) {
       e.preventDefault();
+      if (document.activeElement) document.activeElement.blur();
       var title = state.draft.title.trim(), company = state.draft.company.trim(), link = state.draft.link.trim();
       if (!title || !company) return say("Add the job title and the company first.", true);
       if (link && !/^https:\/\//i.test(link)) return say("The link should start with https://", true);
@@ -369,7 +384,7 @@ function computeGaps(jobs, options) {
         maxLength: 500, oninput: function (e) { state.draft[f[0]] = e.target.value; } })));
     });
     form.appendChild(el("button", { class: "btn primary", type: "submit", text: "Add this job",
-      disabled: !state.live || !state.canSave }));
+      disabled: !state.live.jobs || !state.canSave }));
     return el("details", { class: "add", open: !!(state.draft.title || state.draft.company || state.draft.link) },
       el("summary", { text: "Add a job yourself" }), form);
   }
@@ -389,6 +404,226 @@ function computeGaps(jobs, options) {
         el("h2", {}, group[1], " ", el("span", { text: String(jobs.length) })), cards));
     });
     view.appendChild(addForm());
+  }
+
+  // ---------- experience and skills ----------
+  // Removed items leave an empty marker, so their ID is never given to something else.
+  function present(list) { return list.filter(function (item) { return !item.removed; }); }
+  function nextId(prefix, list) {
+    var top = 0;
+    list.forEach(function (item) { var m = new RegExp("^" + prefix + "(\\d+)$").exec(item.id); if (m) top = Math.max(top, +m[1]); });
+    return prefix + String(top + 1).padStart(3, "0");
+  }
+  function create(collection, prefix, data, after) {
+    var id = nextId(prefix, state[collection]), path = collection + "/" + id;
+    db.doc(path).get().then(function (found) {
+      if (found.exists) return say("Your list just changed. Try that again.", true);
+      say("");
+      after(id);
+      save(path, data, true);
+    }, function () { say("That didn't save. Check your connection and try again.", true); });
+  }
+  function draftField(key, label, props) {
+    var tag = props && props.long ? "textarea" : "input";
+    var node = el(tag, { id: "new-" + key, value: state.drafts[key] || "", maxLength: 1000, disabled: !state.canSave,
+      placeholder: (props && props.hint) || "", oninput: function (e) { state.drafts[key] = e.target.value; } });
+    if (tag === "input") node.type = "text";
+    return el("label", { class: "f" }, label, node);
+  }
+  function draftSelect(key, label, options) {
+    var select = el("select", { id: "new-" + key, disabled: !state.canSave, onchange: function (e) { state.drafts[key] = e.target.value; } });
+    options.forEach(function (o) { select.appendChild(el("option", { value: o[0], text: o[1], selected: (state.drafts[key] || options[0][0]) === o[0] })); });
+    return el("label", { class: "f" }, label, select);
+  }
+  function takeDrafts(keys) {
+    var out = {};
+    keys.forEach(function (key) { out[key.split("-").pop()] = String(state.drafts[key] || "").trim(); });
+    return out;
+  }
+  function clearDrafts(keys) { keys.forEach(function (key) { delete state.drafts[key]; }); }
+  // A field that saves itself. An emptied required field goes back to what it was.
+  function editField(path, item, name, label, props) {
+    props = props || {};
+    var node = el(props.long ? "textarea" : "input", { id: path.replace("/", "-") + "-" + name, value: item[name] || "", maxLength: 2000,
+      disabled: !state.canSave, placeholder: props.hint || "", "aria-label": props.bare ? label : null, onchange: function (e) {
+        var value = e.target.value.trim(), change = {};
+        if (value === (item[name] || "")) return;
+        if (!value && props.required) { e.target.value = item[name] || ""; return say("That can't be empty. To take it out, use Remove.", true); }
+        change[name] = value;
+        if (props.confirms) change.status = "confirmed";
+        save(path, change);
+      } });
+    if (!props.long) node.type = "text";
+    return props.bare ? node : el("label", { class: "f" }, label, node);
+  }
+  function removeButton(paths) {
+    var sure = false, button = el("button", { class: "btn quiet", type: "button", text: "Remove", disabled: !state.canSave, onclick: function () {
+      if (!sure) {
+        sure = true; button.textContent = "Tap again to remove"; button.classList.add("sure");
+        setTimeout(function () { sure = false; button.textContent = "Remove"; button.classList.remove("sure"); }, 4000);
+        return;
+      }
+      paths.forEach(function (path) { save(path, { removed: true }, true); });
+    } });
+    return button;
+  }
+  function checkButton(path, item) {
+    return item.status === "confirmed" ? null : el("button", { class: "btn", type: "button", text: "Yes, this is right",
+      disabled: !state.canSave, onclick: function () { save(path, { status: "confirmed" }); } });
+  }
+  function needsCheck(item) { return item.status === "confirmed" ? null : el("span", { class: "chip warn", text: "Please check" }); }
+
+  function experienceCard(entry) {
+    var key = "x-" + entry.id, path = "experience/" + entry.id;
+    var facts = present(state.facts).filter(function (fact) { return fact.entry === entry.id; });
+    var unsure = facts.filter(function (fact) { return fact.status !== "confirmed"; }).length + (entry.status === "confirmed" ? 0 : 1);
+    var dates = [entry.start, entry.end].filter(Boolean).join(" to ");
+    var chips = el("div", { class: "chips" }, el("span", { class: "chip", text: plural(facts.length, "detail") }),
+      unsure ? el("span", { class: "chip warn", text: unsure + " to check" }) : null);
+    var body = function () {
+      var list = el("div", { class: "facts-list" });
+      facts.forEach(function (fact) {
+        list.appendChild(el("div", { class: "fact" },
+          editField("facts/" + fact.id, fact, "text", "Something you did", { long: true, bare: true, required: true, confirms: true }),
+          el("div", { class: "choices" }, needsCheck(fact), checkButton("facts/" + fact.id, fact), removeButton(["facts/" + fact.id]))));
+      });
+      var draft = "fact-" + entry.id;
+      var add = el("form", { class: "stack", onsubmit: function (e) {
+        e.preventDefault();
+        if (document.activeElement) document.activeElement.blur();
+        var text = String(state.drafts[draft] || "").trim();
+        if (!text) return say("Type what you did first.", true);
+        create("facts", "F", { entry: entry.id, text: text, status: "confirmed", source: "added by you" }, function () {
+          clearDrafts([draft]); state.focusNext = "new-" + draft;
+        });
+      } }, draftField(draft, "Add something you did here", { long: true, hint: "Trained four new producers" }),
+        el("button", { class: "btn primary", type: "submit", text: "Add it", disabled: !state.live.facts || !state.canSave }));
+      return el("div", { class: "body" },
+        el("div", { class: "row" }, editField(path, entry, "title", entry.kind === "education" ? "Degree or course" : "Title", { required: true }),
+          editField(path, entry, "org", entry.kind === "education" ? "School" : "Where")),
+        el("div", { class: "row" }, editField(path, entry, "start", "From", { hint: "June 2021" }), editField(path, entry, "end", "To", { hint: "Present" }),
+          editField(path, entry, "location", "City")),
+        checkButton(path, entry),
+        el("div", {}, el("h3", { text: "What you did" }), facts.length ? list : el("p", { class: "hint", text: "Nothing yet. Small things count." })),
+        add,
+        el("div", { class: "choices" }, removeButton([path].concat(facts.map(function (fact) { return "facts/" + fact.id; })))));
+    };
+    var card = el("details", { class: "card", open: !!state.open[key], ontoggle: function () {
+      if (card.open) state.open[key] = 1; else delete state.open[key];
+      if (card.open && !card.querySelector(".body")) card.appendChild(body());
+    } }, el("summary", {}, el("span", { class: "title", text: entry.title || "Untitled" }),
+      el("span", { class: "where", text: [entry.org, dates].filter(Boolean).join(" · ") }), chips));
+    if (card.open) card.appendChild(body());
+    return card;
+  }
+  function renderExperience() {
+    var entries = present(state.experience);
+    var keys = ["exp-kind", "exp-title", "exp-org", "exp-start", "exp-end"];
+    var form = el("form", { onsubmit: function (e) {
+      e.preventDefault();
+      if (document.activeElement) document.activeElement.blur();
+      var data = takeDrafts(keys);
+      data.kind = data.kind || "job"; data.status = "confirmed";
+      if (!data.title) return say("Add a title first.", true);
+      create("experience", "E", data, function (id) { clearDrafts(keys); state.open["x-" + id] = 1; state.focusNext = "new-fact-" + id; });
+    } }, draftSelect("exp-kind", "What kind?", Object.keys(KIND_ONE).map(function (k) { return [k, KIND_ONE[k]]; })),
+      draftField("exp-title", "Job title, degree or award", { hint: "News Producer" }), draftField("exp-org", "Where", { hint: "Station, company or school" }),
+      el("div", { class: "row" }, draftField("exp-start", "From", { hint: "June 2021" }), draftField("exp-end", "To", { hint: "Present" })),
+      el("button", { class: "btn primary", type: "submit", text: "Add this", disabled: !state.live.experience || !state.canSave }));
+    view.appendChild(el("details", { class: "add", open: !entries.length || keys.some(function (k) { return state.drafts[k]; }) },
+      el("summary", { text: "Add experience" }), form));
+    KINDS.forEach(function (kind) {
+      var list = entries.filter(function (entry) { return (KIND_ONE[entry.kind] ? entry.kind : "job") === kind[0]; });
+      if (!list.length) return;
+      var year = function (entry) { var m = /present|now|current/i.test(entry.end || "") ? ["9999"] : /\d{4}/.exec(entry.end || entry.start || ""); return m ? +m[0] : 0; };
+      list.sort(function (a, b) { return year(b) - year(a) || (a.id < b.id ? -1 : 1); });
+      var cards = el("div", { class: "cards" });
+      list.forEach(function (entry) { cards.appendChild(experienceCard(entry)); });
+      view.appendChild(el("section", { class: "group" }, el("h2", {}, kind[1], " ", el("span", { text: String(list.length) })), cards));
+    });
+    // Details that belong to no entry must stay visible, or nobody could fix them.
+    var loose = present(state.facts).filter(function (fact) { return !entries.some(function (entry) { return entry.id === fact.entry; }); });
+    if (loose.length && state.live.experience) {
+      var box = el("div", { class: "gap-row" });
+      loose.forEach(function (fact) { box.appendChild(el("div", { class: "fact" },
+        editField("facts/" + fact.id, fact, "text", "Detail", { long: true, bare: true, required: true, confirms: true }),
+        el("div", { class: "choices" }, needsCheck(fact), checkButton("facts/" + fact.id, fact), removeButton(["facts/" + fact.id])))); });
+      view.appendChild(el("section", { class: "group" }, el("h2", { text: "Other details" }), box));
+    }
+    view.appendChild(aboutCard());
+    view.appendChild(sayThis(entries.length ? "Interview me to fill in the gaps in my experience." : "Build my career record from my resume."));
+  }
+  function aboutCard() {
+    var fields = [["name", "Your name"], ["city", "City and state"], ["email", "Email"], ["phone", "Phone"],
+      ["links", "Links: LinkedIn, reel, portfolio", 1], ["looking_for", "What you want: hours, places, pay, deal breakers. Never goes in a resume.", 1],
+      ["notes", "Anything else Claude should know", 1]];
+    var about = state.about || {}, box = el("div", { class: "body" });
+    fields.forEach(function (f) {
+      var node = el(f[2] ? "textarea" : "input", { id: "about-" + f[0], value: about[f[0]] || "", maxLength: 4000,
+        disabled: !state.live.about || !state.canSave, onchange: function (e) {
+          var change = {}; change[f[0]] = e.target.value.trim();
+          var first = !state.about; state.about = Object.assign({}, state.about, change);
+          save("about/me", change, first);
+        } });
+      if (!f[2]) node.type = "text";
+      box.appendChild(el("label", { class: "f" }, f[1], node));
+    });
+    var card = el("details", { class: "card", open: !!state.open["about"], ontoggle: function () {
+      if (card.open) state.open["about"] = 1; else delete state.open["about"]; } },
+      el("summary", {}, el("span", { class: "title", text: "About you" }),
+        el("span", { class: "where", text: "Contact details and what you're looking for" })), box);
+    return el("section", { class: "group" }, card);
+  }
+  function renderSkills() {
+    var skills = present(state.skills), keys = ["skill-name", "skill-group", "skill-level", "skill-note"];
+    var form = el("form", { onsubmit: function (e) {
+      e.preventDefault();
+      if (document.activeElement) document.activeElement.blur();
+      var data = takeDrafts(keys);
+      if (!data.name) return say("Type the skill first.", true);
+      if (skills.some(function (skill) { return (skill.name || "").toLowerCase() === data.name.toLowerCase(); }))
+        return say("You already have " + data.name + " in your list.", true);
+      data.group = data.group || "Newsroom"; data.level = data.level || "comfortable"; data.status = "confirmed";
+      create("skills", "S", data, function () { clearDrafts(["skill-name", "skill-note"]); state.focusNext = "new-skill-name"; });
+    } }, draftField("skill-name", "Skill or tool", { hint: "Adobe Premiere" }),
+      el("div", { class: "row" }, draftSelect("skill-group", "Kind", SKILL_GROUPS.map(function (g) { return [g, g]; })),
+        draftSelect("skill-level", "How well?", [LEVELS[1], LEVELS[2], LEVELS[0]])),
+      draftField("skill-note", "Where you used it (optional)", { hint: "Cut promos every week at WEXA" }),
+      el("button", { class: "btn primary", type: "submit", text: "Add this skill", disabled: !state.live.skills || !state.canSave }));
+    view.appendChild(el("details", { class: "add", open: !skills.length || !!(state.drafts["skill-name"] || state.drafts["skill-note"]) || state.focusNext === "new-skill-name" },
+      el("summary", { text: "Add a skill" }), form));
+    var groups = SKILL_GROUPS.slice();
+    skills.forEach(function (skill) { if (skill.group && groups.indexOf(skill.group) < 0) groups.push(skill.group); });
+    groups.forEach(function (group) {
+      var list = skills.filter(function (skill) { return (skill.group || "Other") === group; });
+      if (!list.length) return;
+      list.sort(function (a, b) { return (a.name || "").toLowerCase() < (b.name || "").toLowerCase() ? -1 : 1; });
+      var cards = el("div", { class: "cards" });
+      list.forEach(function (skill) { cards.appendChild(skillCard(skill)); });
+      view.appendChild(el("section", { class: "group" }, el("h2", {}, group, " ", el("span", { text: String(list.length) })), cards));
+    });
+    view.appendChild(el("p", { class: "hint", text: "Skills marked \u201cLearning it\u201d stay out of your resume unless they're labeled that way." }));
+  }
+  function skillCard(skill) {
+    var key = "s-" + skill.id, path = "skills/" + skill.id;
+    var level = LEVELS.filter(function (l) { return l[0] === skill.level; })[0];
+    var body = function () {
+      var choices = el("div", { class: "choices", role: "group", "aria-label": "How well you know it" });
+      LEVELS.forEach(function (l) {
+        choices.appendChild(el("button", { type: "button", id: key + "-" + l[0], text: l[1], "aria-pressed": String(l[0] === skill.level),
+          disabled: !state.canSave, onclick: function () { if (l[0] !== skill.level) save(path, { level: l[0], status: "confirmed" }); } }));
+      });
+      return el("div", { class: "body" }, editField(path, skill, "name", "Skill or tool", { required: true }), choices,
+        editField(path, skill, "note", "Where you used it", { long: true }),
+        el("div", { class: "choices" }, checkButton(path, skill), removeButton([path])));
+    };
+    var card = el("details", { class: "card", open: !!state.open[key], ontoggle: function () {
+      if (card.open) state.open[key] = 1; else delete state.open[key];
+      if (card.open && !card.querySelector(".body")) card.appendChild(body());
+    } }, el("summary", {}, el("span", { class: "title", text: skill.name || "Untitled" }),
+      el("div", { class: "chips" }, level ? el("span", { class: "chip" + (level[0] === "strong" ? " good" : ""), text: level[1] }) : null, needsCheck(skill))));
+    if (card.open) card.appendChild(body());
+    return card;
   }
 
   // ---------- skill gaps view ----------
@@ -429,7 +664,11 @@ function computeGaps(jobs, options) {
           el("div", { class: "top" }, el("span", { class: "name", text: row.skill }),
             el("span", { class: "count", text: "short in " + row.short + " of " + result.total })),
           el("div", { class: "bar" }, el("i", { style: "width:" + Math.round(100 * row.short / result.total) + "%" })),
-          el("small", { text: detail.join(", ") })));
+          el("small", { text: detail.join(", ") }),
+          present(state.skills).some(function (s) { return (s.name || "").toLowerCase() === row.skill.toLowerCase(); })
+            ? el("small", { text: "This is in your skills now. Ask Claude to check these jobs again." })
+            : el("button", { class: "btn", type: "button", style: "align-self:flex-start", text: "I have this one", disabled: !state.canSave,
+                onclick: function () { state.drafts["skill-name"] = row.skill; state.focusNext = "new-skill-note"; showTab("skills"); } })));
       });
       view.appendChild(el("section", { class: "group" }, el("h2", {}, group[1], " ", el("span", { text: String(rows.length) })), cards));
     });
@@ -486,6 +725,8 @@ function computeGaps(jobs, options) {
     state.dirty = false;
     var focused = document.activeElement && document.activeElement.id;
     draw();
+    var next = state.focusNext && document.getElementById(state.focusNext);
+    if (next) { state.focusNext = ""; return next.focus(); }
     var again = focused && document.getElementById(focused);
     if (again && again !== document.activeElement) again.focus({ preventScroll: true });
   }
@@ -494,7 +735,7 @@ function computeGaps(jobs, options) {
     TABS.forEach(function (tab) { document.getElementById("tab-" + tab).setAttribute("aria-selected", String(tab === state.tab)); });
     view.textContent = "";
     if (!state.loaded) return;
-    if (state.tab === "gaps") renderGaps(); else if (state.tab === "plan") renderPlan(); else renderJobs();
+    if (state.tab === "experience") renderExperience(); else if (state.tab === "skills") renderSkills(); else if (state.tab === "gaps") renderGaps(); else if (state.tab === "plan") renderPlan(); else renderJobs();
   }
   function refresh() { if (busy()) state.dirty = true; else render(); }
   view.addEventListener("focusout", function () { setTimeout(function () { if (state.dirty && !busy()) render(); }, 0); });
@@ -520,12 +761,17 @@ function computeGaps(jobs, options) {
     var seen = {};
     var ready = function (name, snapshot) {
       if (!snapshot.metadata || !snapshot.metadata.fromCache) seen[name] = 1;
-      if (seen.jobs && !state.live) { state.live = state.loaded = true; clearTimeout(slow); if (notice.className !== "bad") say(""); }
+      if (seen[name]) state.live[name] = true;
+      if (seen.jobs && !state.settled) { state.settled = state.loaded = true; clearTimeout(slow); if (notice.className !== "bad") say(""); }
       else if (snapshot.docs.length) { state.loaded = true; }  // show a saved copy while the live one loads
     };
     var failed = function () { clearTimeout(slow); say("This page lost its connection to your jobs. Close it and open it again from Claude.", true); };
-    db.collection("jobs").onSnapshot(function (snapshot) { state.jobs = rows(snapshot); ready("jobs", snapshot); refresh(); }, failed);
-    db.collection("upskill").onSnapshot(function (snapshot) { state.plan = rows(snapshot); ready("upskill", snapshot); refresh(); }, failed);
+    [["jobs", "jobs"], ["upskill", "plan"], ["experience", "experience"], ["facts", "facts"], ["skills", "skills"]].forEach(function (pair) {
+      db.collection(pair[0]).onSnapshot(function (snapshot) { state[pair[1]] = rows(snapshot); ready(pair[0], snapshot); refresh(); }, failed);
+    });
+    db.collection("about").onSnapshot(function (snapshot) {
+      state.about = rows(snapshot).filter(function (item) { return item.id === "me"; })[0] || null; ready("about", snapshot); refresh();
+    }, failed);
   }
   // Inside the Claude desktop app, the page can be installed with its own window and icon.
   function offerInstall(desktop) {
@@ -543,6 +789,7 @@ function computeGaps(jobs, options) {
   function start(saved) {
     saved = saved || {};
     if (saved.draft) state.draft = saved.draft;
+    if (saved.drafts) state.drafts = saved.drafts;
     (saved.open || []).forEach(function (id) { state.open[id] = 1; });
     showTab(saved.tab || location.hash.slice(1), true);
     var api = window.claude;
@@ -551,7 +798,7 @@ function computeGaps(jobs, options) {
     api.use("desktop").then(offerInstall, function () {});
   }
   var hot = window.claude && window.claude.hot;
-  if (hot && hot.snapshot) hot.snapshot(function () { return { tab: state.tab, open: Object.keys(state.open), draft: state.draft }; });
+  if (hot && hot.snapshot) hot.snapshot(function () { return { tab: state.tab, open: Object.keys(state.open), draft: state.draft, drafts: state.drafts }; });
   if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 })();
 </script>

@@ -68,6 +68,49 @@ class BuildTest(unittest.TestCase):
              "--bank", str(exported), "--out", str(self.dir / "out")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def page_bank(self, level="strong"):
+        """The same career record as the tracker page stores it."""
+        data = {
+            "experience": [{"id": "E001", "data": {"title": "News Producer", "org": "WEXA-TV (fictional)", "start": "June 2021", "status": "confirmed"}},
+                           {"id": "E002", "title": "B.A. Journalism", "org": "Example State University", "end": "2021", "status": "confirmed"},
+                           {"id": "E003", "removed": True}],
+            "facts": [{"id": "F002", "entry": "E001", "text": "Produces weekday newscast, 30 minutes", "status": "confirmed"},
+                      {"id": "F003", "entry": "E001", "text": "Trained four new producers", "status": "confirmed"}],
+            "skills": [{"id": "S001", "name": "ENPS", "level": level, "status": "confirmed"}],
+        }
+        paths = []
+        for i, (name, rows) in enumerate(data.items()):
+            path = self.dir / f"{name}.json"
+            path.write_text(json.dumps(rows) if i else "\n".join(json.dumps(r) for r in rows))
+            paths.append(str(path))
+        experience, skills, education = self.resume["sections"]
+        self.resume["summary"]["refs"] = ["E001", "F002"]
+        experience["entries"][0]["refs"] = ["E001"]
+        skills["items"][0]["refs"] = ["S001"]
+        education["entries"][0]["refs"] = ["E002"]
+        return paths
+
+    def build_from_page(self, paths):
+        source = self.dir / "content.json"
+        source.write_text(json.dumps(self.resume))
+        return subprocess.run([sys.executable, str(SKILL / "scripts/build_application.py"), str(source),
+                               "--bank", *paths, "--out", str(self.dir / "out")], capture_output=True, text=True)
+
+    def test_builds_from_the_tracker_page(self):
+        result = self.build_from_page(self.page_bank())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_skill_being_learned_must_be_labeled(self):
+        paths = self.page_bank(level="learning")
+        self.assertIn("S001 is learning, not confirmed", self.build_from_page(paths).stdout)
+        self.resume["sections"][1]["items"][0]["text"] = "ENPS (learning)"
+        self.assertEqual(self.build_from_page(paths).returncode, 0)
+
+    def test_removed_item_cannot_be_cited(self):
+        paths = self.page_bank()
+        self.bullet()["refs"] = ["E003"]
+        self.assertIn("E003 is not in the bank", self.build_from_page(paths).stdout)
+
     def test_blocks_number_not_in_bank(self):
         self.bullet()["text"] = "Trained 9 new producers."
         self.assert_blocked("9 not in the cited facts")

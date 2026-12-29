@@ -16,7 +16,7 @@ Create a scheduled task named "Jobseeker weekly check" with this prompt, unchang
 ```
 Use the jobseeker-agent skill. This is an unattended weekly check. Nobody is here to answer questions, so do not ask any.
 
-1. In my account, find the documents titled "Jobseeker career record" and "Jobseeker plan" and the page titled "Jobseeker tracker". If the plan is missing, stop and tell me.
+1. In my account, find the document titled "Jobseeker plan" and the page titled "Jobseeker tracker", whose data holds my jobs and my career record. If the plan is missing, stop and tell me.
 2. Search for openings posted in the last 7 days that match the plan. Search one source at a time.
 3. Skip any job already in the tracker.
 4. Add up to five of the best new matches to the tracker's data as shortlisted, with their requirements. Do not change the page itself or any job already there.

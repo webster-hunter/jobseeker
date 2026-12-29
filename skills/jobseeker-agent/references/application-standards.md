@@ -63,14 +63,15 @@ If the bank has no answer for "why this employer", ask rather than invent enthus
 Write the content as JSON, then run the builder from the skill folder. It checks claims against the bank, then makes a plain, readable .docx, a .txt for paste-in forms, and a .pdf if LibreOffice is available.
 
 ```
-python scripts/build_application.py resume.json --bank career_bank.md --out output/
+python scripts/build_application.py resume.json --bank experience.json facts.json skills.json --out output/
 ```
 
-`career_bank.md` here is a fresh working copy of the career record, made as `storage.md` describes.
+Those are fresh working copies of the career record, made as `storage.md` describes. If the record is a file, use `--bank career_bank.md`.
 
 It needs `python-docx` (`pip install python-docx` if missing). See `assets/example_resume.json` and `assets/example_letter.json` for the format. Set `"type"` to `resume`, `cv` or `letter`.
 
-- `refs` lists the fact IDs behind each claim. Every bullet, summary and letter paragraph needs them. For text that makes no claim about the user, such as why the employer appeals, use `"refs": ["none"]`.
+- `refs` lists the IDs behind each claim: `E` for a job or degree heading, `F` for something they did, `S` for a skill or tool. Every bullet, summary and letter paragraph needs them. For text that makes no claim about the user, such as why the employer appeals, use `"refs": ["none"]`.
+- A skill marked as still being learned is blocked unless the line says so, for example "SharePoint (learning)".
 - The build stops if an ID is missing or unverified, or if a number in the text is not in the cited facts. Fix the text or ask the user, in plain words: what you need, not what failed. Do not mark something `none` to get past the check.
 - The check only covers IDs and digits. It cannot tell if the wording overstates a fact. That is what the claim review is for.
 
