@@ -71,12 +71,6 @@ Then recommend which one to apply to first.
 
 Pay or bank details requested up front, interviews only by text chat, a personal email domain, a role that does not exist on the employer's site, vague pay with high-pressure language, or unpaid "test" work that looks like real production.
 
-## job_tracker.md format
+## Tracking
 
-```
-# Job tracker
-Last updated: YYYY-MM-DD
-| ID | Title | Company | Link | Found | Deadline | Status | Contact | Next step and date | Files sent |
-```
-
-Status is one of: shortlisted, drafting, applied, interview, offer, closed. Save the full posting text for anything the user applies to, because postings disappear before interviews happen.
+Add shortlisted jobs to the job tracker, following `tracker-format.md`. If the user decides against one, mark it `passed` instead of deleting it. Save the full posting text for anything they apply to, because postings disappear before interviews happen.

@@ -1,7 +1,10 @@
 # Personal career data. Never commit these.
 career_bank*.md
 target_plan*.md
-job_tracker*.md
+job_tracker*
+applications*.csv
+requirements*.csv
+!tests/data/*.csv
 /output/
 *.docx
 *.pdf
