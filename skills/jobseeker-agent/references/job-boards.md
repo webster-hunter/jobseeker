@@ -117,4 +117,4 @@ If the user found the search useful and has no weekly check yet, offer one. `wee
 
 ## Tracking
 
-Add shortlisted jobs to the job tracker, following `tracker-format.md`. If the user decides against one, mark it `passed` instead of deleting it. Save the full posting text for anything they apply to, because postings disappear before interviews happen.
+Add shortlisted jobs to the job tracker, following `tracker-format.md`. If the user decides against one, mark it `passed` instead of deleting it. Save the full posting text in the job's `posting` field for anything they apply to.

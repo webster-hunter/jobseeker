@@ -106,6 +106,14 @@ class BuildTest(unittest.TestCase):
         self.resume["sections"][1]["items"][0]["text"] = "ENPS (learning)"
         self.assertEqual(self.build_from_page(paths).returncode, 0)
 
+    def test_job_title_must_match_the_record(self):
+        paths = self.page_bank()
+        entry = self.resume["sections"][0]["entries"][0]
+        entry["title"] = "Senior News Producer"
+        self.assertIn("does not match the record", self.build_from_page(paths).stdout)
+        entry["title"] = "News Producer (daily live programming)"
+        self.assertEqual(self.build_from_page(paths).returncode, 0)
+
     def test_removed_item_cannot_be_cited(self):
         paths = self.page_bank()
         self.bullet()["refs"] = ["E003"]

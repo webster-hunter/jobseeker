@@ -106,6 +106,23 @@ def claims(doc):
         yield f"paragraph {i}", para["text"], para.get("refs")
 
 
+def plain(text):
+    """Lowercase words only, with any (plain-language gloss) removed."""
+    return " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^()]*\)", " ", str(text or "")).lower()))
+
+
+def check_headings(doc, facts):
+    """A job title, employer or school must read as it does in the cited experience entry."""
+    for section in doc.get("sections", []):
+        for entry in section.get("entries", []):
+            records = [facts[r] for r in entry.get("refs") or [] if r.startswith("E") and r in facts]
+            source = " ".join(plain(r["text"]) for r in records)
+            for field in ("title", "org"):
+                value = plain(entry.get(field))
+                if records and value and f" {value} " not in f" {source} ":
+                    yield f"[{section['heading']}] {field} \"{entry[field]}\" does not match the record: {records[0]['text']}"
+
+
 def check(doc, facts):
     """Return (problems, unchecked labels, rows for the claim check sheet)."""
     problems, unchecked, rows = [], [], []
@@ -132,7 +149,7 @@ def check(doc, facts):
         if source and extra:
             problems.append(f"{label}: number(s) {', '.join(sorted(extra))} not in the cited facts")
         rows.append((where, text, " / ".join(f"{r}: {facts[r]['text'].strip()}" for r in refs if r in facts)))
-    return problems, unchecked, rows
+    return problems + list(check_headings(doc, facts)), unchecked, rows
 
 
 def build_claim_sheet(doc, rows):

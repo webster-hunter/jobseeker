@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobseeker tracker</title>
 <meta name="claude:search" content="A personal job search tracker and career record. Jobs appear as cards grouped by where each one stands. Tap a card to update it. Other views hold work experience and skills, which can be added to and edited, count the skills that keep coming up short, and list what to learn next. Also called a job board, application tracker or job pipeline.">
-<meta name="jobseeker-tracker-version" content="2">
+<meta name="jobseeker-tracker-version" content="3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
 <style>
 /* Layout idea: one narrow column of cards, grouped by where each job stands, read top to bottom on a phone. */
@@ -104,6 +104,8 @@ details.add form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .facts-list{display:flex;flex-direction:column;gap:10px}
 .btn.quiet{border-color:transparent;background:none;color:var(--muted);padding:6px 8px}
 .btn.quiet.sure{color:var(--crit);font-weight:600}
+.posting{white-space:pre-wrap;overflow-wrap:anywhere}
+.body details>summary{cursor:pointer;color:var(--accent)}
 form.stack{display:flex;flex-direction:column;gap:10px}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .filters label{display:flex;gap:6px;align-items:center}
@@ -252,8 +254,13 @@ function computeGaps(jobs, options) {
       return replace ? ref.set(data) : ref.update(data);
     }).then(function () { if (notice.className === "bad") say(""); }, function (error) {
       if (error && error.code === "invalid_argument") {
-        state.canSave = false;
-        say("You can look at this page but not change it.", true);
+        // Either this item was removed somewhere else, or this viewer may not write at all.
+        return ref.get().then(function (found) {
+          if (!replace && !found.exists) return say("That item isn't there any more, so the change wasn't saved.", true);
+          state.canSave = false;
+          say("You can look at this page but not change it.", true);
+          refresh();
+        }, function () { say("That didn't save. Check your connection and try again.", true); });
       } else {
         say("That didn't save. Check your connection and try again.", true);
       }
@@ -359,6 +366,7 @@ function computeGaps(jobs, options) {
       el("label", { class: "f" }, "Your notes",
         el("textarea", { id: id + "-notes", value: job.notes || "", disabled: !state.canSave, maxLength: 4000,
           onchange: function (e) { if (e.target.value !== (job.notes || "")) save("jobs/" + job.id, { notes: e.target.value }); } })),
+      job.posting ? el("details", {}, el("summary", { text: "Saved copy of the posting" }), el("p", { class: "posting", text: String(job.posting) })) : null,
       prompt ? sayThis(prompt) : null);
   }
   function addForm() {
@@ -503,6 +511,7 @@ function computeGaps(jobs, options) {
           editField(path, entry, "org", entry.kind === "education" ? "School" : "Where")),
         el("div", { class: "row" }, editField(path, entry, "start", "From", { hint: "June 2021" }), editField(path, entry, "end", "To", { hint: "Present" }),
           editField(path, entry, "location", "City")),
+        editField(path, entry, "context", "About this place or role", { long: true, hint: "Market size, team size, who you reported to" }),
         checkButton(path, entry),
         el("div", {}, el("h3", { text: "What you did" }), facts.length ? list : el("p", { class: "hint", text: "Nothing yet. Small things count." })),
         add,

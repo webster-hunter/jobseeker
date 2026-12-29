@@ -22,7 +22,7 @@ The rules on facts apply wherever the record lives. The layout below is for the 
 
 - IDs are `F` plus three or more digits. Never reuse or renumber them, because saved documents refer to them. New facts take the next free number, wherever they sit in the file.
 - Each fact stays on one line and stands alone.
-- Status is the first word in the final parentheses: `confirmed` (the user stated or approved it) or `unverified` (doubtful, conflicting or inferred). Facts read from a resume the user supplied are `confirmed` unless something conflicts.
+- Status is the first word in the final parentheses: `confirmed` (the user stated or approved it) or `unverified` (doubtful, conflicting or inferred). Facts read from a resume the user supplied are `confirmed` unless something conflicts, or the claim is a result with no figure or source.
 - The document builder refuses `unverified` facts, so settle them with the user before use.
 - Record numbers exactly as given, with period and source: "2.1 to 2.6 rating, Feb 2023 to Feb 2024, Nielsen".
 
@@ -54,7 +54,7 @@ Pick what fits. The aim is to surface things people forget because they were rou
 **Extracurricular**
 - Volunteering, boards, professional associations, mentoring, languages, freelance or personal projects, public speaking, sports or arts with real commitment. Ask what they were responsible for, not only the name.
 
-**Preferences and constraints** (goes in its own section, never in documents)
+**Preferences and constraints** (goes in `looking_for` under "About you", never in an application)
 - Shift tolerance, location and relocation, remote or hybrid, salary floor, must-haves, deal breakers.
 - Contract end date, notice period, non-compete.
 - Is the search confidential?

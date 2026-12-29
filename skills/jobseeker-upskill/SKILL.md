@@ -34,7 +34,7 @@ Save a fresh working copy of the tracker's jobs, as `storage.md` describes, then
 python scripts/analyze_gaps.py jobs.json
 ```
 
-If the tracker is in CSV files, pass `applications.csv requirements.csv` instead. The tracker page's "Skill gaps" tab uses the same counting rules, so the two always agree.
+If the tracker is in CSV files, pass `applications.csv requirements.csv` instead. The tracker page's "Gaps" tab uses the same counting rules, so the two always agree.
 
 Use the script instead of counting by eye, which goes wrong past a handful of jobs. By default it counts only jobs actually applied to. Options:
 

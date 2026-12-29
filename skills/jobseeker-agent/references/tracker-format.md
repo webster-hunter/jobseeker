@@ -16,6 +16,7 @@ The document ID is the job ID: `J001`, `J002` and so on. Use the next free numbe
 | `applied`, `deadline`, `next_step_date` | YYYY-MM-DD, or left out |
 | `next_step`, `location`, `pay`, `contact`, `files_sent`, `notes` | Plain text, or left out |
 | `link` | The posting, starting with `https://` |
+| `posting` | The full text of the posting, for any job the user applies to. Postings disappear before interviews happen |
 | `reached_interview` | `true` once a job has reached an interview, whatever happened later |
 | `requirements` | A list, described below |
 
@@ -48,5 +49,5 @@ IDs are `U001`, `U002` and so on. Fields: `skill`, `seen_in`, `action`, `proof`,
 
 Without the page, keep the same data in two CSV files:
 
-- `applications.csv`: Job ID, Title, Company, Lane, Status, Applied, Next step, Next step date, Deadline, Location, Pay, Link, Contact, Files sent, Notes. When a job moves on from interview, write "reached interview" in Notes.
+- `applications.csv`: Job ID, Title, Company, Lane, Status, Applied, Next step, Next step date, Deadline, Location, Pay, Link, Contact, Files sent, Notes. Keep each posting's text in its own file. When a job moves on from interview, write "reached interview" in Notes.
 - `requirements.csv`: Job ID, Skill, Type, Kind, Rating, Evidence, Posting wording.

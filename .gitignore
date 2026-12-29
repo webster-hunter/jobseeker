@@ -5,6 +5,10 @@ job_tracker*
 applications*.csv
 requirements*.csv
 !tests/data/*.csv
+/experience.json
+/facts.json
+/skills.json
+/jobs.json
 /output/
 *_claim_check.md
 scout_*.json

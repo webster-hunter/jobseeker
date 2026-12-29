@@ -14,7 +14,7 @@ It never applies for you or contacts anyone. You read everything and you press s
 
 ## Set up in 3 steps
 
-You need a Claude account and about five minutes on a computer. After that, your phone works too.
+You need a Claude account and about five minutes on a computer. **Use a personal account, not one from work.** A company that runs a Claude account may be able to see what's in it. After that, your phone works too.
 
 **Step 1. Download the file.**
 [Download jobseeker.plugin](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker.plugin) and save it anywhere. You don't need to open it.
@@ -89,6 +89,10 @@ Claude sees whatever you change, and you see whatever Claude adds.
 - **Test your work sample links** in a private browser window, and make sure you're allowed to share the footage.
 - **Keep private things out.** Don't add Social Security numbers, passwords, or confidential information from your employer.
 
+## Getting a newer version
+
+Download the file from step 1 again. Go to [claude.ai/plugins](https://claude.ai/plugins), open Jobseeker, and choose **Upload new version** from its three-dot menu. If you don't see that, remove the old one and add the new file. Your page and your plan aren't touched.
+
 ## If something goes wrong
 
 - **Claude won't accept the file.** Use these two files instead, and upload each one the same way: [jobseeker-agent.skill](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker-agent.skill) and [jobseeker-upskill.skill](https://github.com/webster-hunter/jobseeker/raw/main/dist/jobseeker-upskill.skill). If your sidebar says **Customize** instead of **Plugins**, go to **Customize**, then **Skills**, and upload there.
@@ -161,7 +165,7 @@ python -m unittest discover tests
 python package.py
 ```
 
-Run `package.py` and commit `dist/` whenever a skill changes, because the download links in this README point there. The behavior tests aren't run by `unittest`. Ask Claude to run them with its skill-creator skill, or use `claude plugin eval` in Claude Code.
+Run `package.py`, raise the version in `.claude-plugin/plugin.json`, and commit `dist/` whenever a skill changes, because the download links in this README point there. The behavior tests aren't run by `unittest`. Ask Claude to run them with its skill-creator skill, or use `claude plugin eval` in Claude Code.
 
 Career records, plans, trackers and finished documents are ignored by git. Keep real personal details out of the tests and examples too.
 

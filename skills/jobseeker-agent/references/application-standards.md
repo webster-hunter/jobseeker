@@ -12,7 +12,7 @@
 
    Say plainly whether it is worth applying. Ask about partials and gaps, since the user often has unrecorded experience. Add the answers to the bank.
 
-   Then log the job and every requirement in the job tracker, following `tracker-format.md`. Do this even for requirements they meet, and even if they decide not to apply (status `passed`). The `jobseeker-upskill` skill depends on these rows to spot repeated gaps.
+   Then log the job, the full posting text and every requirement in the job tracker, following `tracker-format.md`. Do this even for requirements they meet, and even if they decide not to apply (status `passed`). The `jobseeker-upskill` skill depends on these rows to spot repeated gaps.
 5. **Draft**, build with the script, run the claim review, look at the result, fix, deliver.
 6. **Hand over** the files, the gaps they may be asked about, any materials only they can supply (reel link, references). Leave the tracker status at `drafting` until the user says they sent it, then set `applied` and the date.
 
@@ -71,6 +71,7 @@ Those are fresh working copies of the career record, made as `storage.md` descri
 It needs `python-docx` (`pip install python-docx` if missing). See `assets/example_resume.json` and `assets/example_letter.json` for the format. Set `"type"` to `resume`, `cv` or `letter`.
 
 - `refs` lists the IDs behind each claim: `E` for a job or degree heading, `F` for something they did, `S` for a skill or tool. Every bullet, summary and letter paragraph needs them. For text that makes no claim about the user, such as why the employer appeals, use `"refs": ["none"]`.
+- A heading's job title and employer must read exactly as in the record. A plain-language gloss can follow in parentheses.
 - A skill marked as still being learned is blocked unless the line says so, for example "SharePoint (learning)".
 - The build stops if an ID is missing or unverified, or if a number in the text is not in the cited facts. Fix the text or ask the user, in plain words: what you need, not what failed. Do not mark something `none` to get past the check.
 - The check only covers IDs and digits. It cannot tell if the wording overstates a fact. That is what the claim review is for.
