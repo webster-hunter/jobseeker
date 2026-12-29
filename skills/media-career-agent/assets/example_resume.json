@@ -1,0 +1,43 @@
+{
+  "type": "resume",
+  "file_name": "Rivera_Sam_ExampleHealth_Resume",
+  "name": "Sam Rivera",
+  "contact": ["Columbus, OH", "555-0100", "sam@example.com"],
+  "links": [
+    {"label": "Portfolio", "url": "https://example.com/samrivera"}
+  ],
+  "summary": {
+    "text": "News producer who plans, writes and runs live programming on daily deadlines, moving into corporate communications.",
+    "refs": ["F001", "F002"]
+  },
+  "sections": [
+    {
+      "heading": "Experience",
+      "entries": [
+        {
+          "title": "News Producer",
+          "org": "WEXA-TV (fictional)",
+          "location": "Columbus, OH",
+          "dates": "Jun 2021 to Present",
+          "refs": ["F001"],
+          "bullets": [
+            {"text": "Produce a 30-minute live newscast every weekday, directing anchors, crew and technical staff in real time.", "refs": ["F002"]},
+            {"text": "Trained 4 new producers on writing, timing and control room procedure.", "refs": ["F003"]}
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Skills",
+      "items": [
+        {"text": "Newsroom systems: ENPS", "refs": ["F004"]}
+      ]
+    },
+    {
+      "heading": "Education",
+      "entries": [
+        {"title": "B.A. Journalism", "org": "Example State University", "dates": "2021", "refs": ["F005"], "bullets": []}
+      ]
+    }
+  ]
+}

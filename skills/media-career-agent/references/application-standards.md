@@ -1,0 +1,83 @@
+# Stage 4: Tailored applications
+
+## Process
+
+1. **Get the posting.** Open the link. If it cannot be read, ask the user to paste the text. Never tailor to a guess based on the title.
+2. **Break it down.** Pull out: must-haves, nice-to-haves, repeated words, required materials, how to apply, deadline, and named people.
+3. **Check the norms.** Use the table below, then run a quick search for that employer or sector. The posting's own instructions always win.
+4. **Show a fit check before drafting:**
+
+   | Requirement | Evidence (fact IDs) | Strength: strong, partial or gap |
+   |---|---|---|
+
+   Say plainly whether it is worth applying. Ask about partials and gaps, since the user often has unrecorded experience. Add the answers to the bank.
+5. **Draft**, build with the script, look at the result, fix, deliver.
+6. **Hand over** the files, the gaps they may be asked about, any materials only they can supply (reel link, references), and an updated tracker row.
+
+## What each sector expects
+
+General conventions for the United States. Research other countries: photos, length and personal details differ.
+
+| Sector | Length | Order | Work samples | Letter |
+|---|---|---|---|---|
+| TV and digital news | 1 page, 2 for senior roles | Header with links, experience, skills and systems, awards, education | Link to a recent full newscast or segments, in the header. Some postings call it a "reel" even for producers | Short. Show you have watched the station |
+| Freelance and crew production | 1 page | Header with links, credits by role, skills and kit | Reel or project links essential | Brief email |
+| Corporate video | 1 to 2 pages | Header, summary, experience, tools, education | Portfolio of three to six pieces, each with role stated | Standard |
+| Corporate communications and PR | 1 to 2 pages | Header, summary, experience with outcomes, skills, education | Writing samples, plus selected video | Matters: it is a writing sample |
+| Government | As the posting states. Often longer and very literal | Match the announcement's wording. Include hours and dates if asked | As requested | As requested |
+| University staff | 1 to 2 pages | As corporate | Portfolio | Usually expected |
+| Academic teaching or research | CV, no page limit | Education, positions, teaching, publications or creative work, service, awards | As requested | Yes, plus statements if asked |
+
+"CV" means a full academic record in the United States and usually a two-page resume in the UK and Ireland. Check which one is meant.
+
+**Producer samples.** A line producer's work is the whole show, so offer a full newscast or a strong block, not a montage. Suggest a one-line note on each sample saying what they were responsible for. The user must check that links open without a login and that they are allowed to share the material.
+
+## Resume rules
+
+- Put the best evidence for this posting in the top third.
+- Bullets: what was done, at what scale, and what came of it. Start with a verb. One or two lines each. Four to six for the most recent relevant job, fewer for older ones.
+- Use the posting's own words where they are true. If it says "internal communications" and the bank shows that work, use that phrase. Do not stuff keywords or hide text.
+- Include market and station context, for example "WXYZ (ABC), market 45", since news readers look for it. Outside news, explain it: "ABC affiliate serving 900,000 homes", only if the bank has the figure.
+- A summary helps in a career change: two or three lines linking the background to the role. Skip it for a straightforward news move.
+- Reverse chronological order. Avoid purely skills-based layouts, which look like something is being hidden.
+- Single column, standard headings, no text boxes, tables, icons or photos. Application systems can misread them.
+- Do not add "References available on request". Provide references if the posting asks.
+
+## Cover letter rules
+
+Under 300 words, three or four paragraphs:
+
+1. The role, and the single strongest reason they fit. No throat-clearing.
+2. One specific story from the bank that proves it.
+3. Why this employer, using something real and current that you looked up. For a station, refer to its actual coverage, and ask the user to confirm it matches what they have seen.
+4. If changing fields, name the change directly and say why it makes sense. Close simply.
+
+It should sound like the user. Use their own phrasing from the interview, and ask for a writing sample if you have none. Do not claim they watch, read or admire something unless they said so.
+
+If the bank has no answer for "why this employer", ask rather than invent enthusiasm.
+
+## Building the files
+
+Write the content as JSON, then run the builder from the skill folder. It checks claims against the bank, then makes a plain, readable .docx, a .txt for paste-in forms, and a .pdf if LibreOffice is available.
+
+```
+python scripts/build_application.py resume.json --bank career_bank.md --out output/
+```
+
+It needs `python-docx` (`pip install python-docx` if missing). See `assets/example_resume.json` and `assets/example_letter.json` for the format. Set `"type"` to `resume`, `cv` or `letter`.
+
+- `refs` lists the fact IDs behind each claim. Every bullet, summary and letter paragraph needs them. For text that makes no claim about the user, such as why the employer appeals, use `"refs": ["none"]`.
+- The build stops if an ID is missing or unverified, or if a number in the text is not in the cited facts. Fix the text or ask the user. Do not mark something `none` to get past the check.
+- The check only covers IDs and digits. It cannot tell if the wording overstates a fact, so read every line against its source yourself.
+
+Name files `Lastname_Firstname_Company_Resume`. Use `"file_name"` in the JSON.
+
+If scripts cannot run, produce the same content as a document with whatever tools are available and do the claim check by hand.
+
+## Before delivering
+
+- Convert the PDF to images and look at every page. Fix awkward breaks, a second page with only a few lines, and overflowing headers.
+- Read the posting once more. Is everything it asked for included?
+- Is the company name right everywhere? A leftover name from the last application is the classic mistake.
+- Are dates and titles the same across the resume, letter and LinkedIn?
+- Would the user be comfortable explaining every line in an interview?

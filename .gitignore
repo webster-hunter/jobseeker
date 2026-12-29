@@ -1,0 +1,13 @@
+# Personal career data. Never commit these.
+career_bank*.md
+target_plan*.md
+job_tracker*.md
+/output/
+*.docx
+*.pdf
+!skills/media-career-agent/assets/career_bank_template.md
+
+dist/
+__pycache__/
+.venv/
+.DS_Store

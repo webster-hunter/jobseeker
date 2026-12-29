@@ -1,0 +1,7 @@
+# Career bank (fictional, for tests)
+- [F001] News Producer, WEXA-TV (fictional), Columbus, June 2021 to present (confirmed; interview)
+- [F002] Produces weekday 5 p.m. newscast, 30 minutes (confirmed; interview)
+- [F003] Trained four new producers (confirmed; interview)
+- [F004] Uses ENPS daily (confirmed; interview)
+- [F005] B.A. Journalism, Example State University, 2021 (confirmed; resume)
+- [F006] Page views up 40% (unverified; 2023 resume)
