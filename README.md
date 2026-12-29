@@ -1,12 +1,12 @@
 # Jobseeker
 
-A job search assistant that lives inside Claude. It was made for news producers and other media people, whether you want to stay in news or move into video production or corporate communications.
+A job search assistant that lives inside Claude. It works for any kind of job, whether you're looking for your first one, a better one, or a different line of work.
 
 Think of it as a career agent that:
 
 - **Learns your whole career** from your resume and a short conversation
 - **Helps you decide what's next** and which job titles you can go after
-- **Finds openings** on the job sites your industry uses
+- **Finds openings** on the job sites your field uses
 - **Writes your resume and cover letter** for each job, without making anything up
 - **Notices what you keep missing** across the jobs you apply to, and suggests what to do about it
 
@@ -45,13 +45,13 @@ Here's what to expect:
 
 | You want | Say something like |
 |---|---|
-| A plan | "What should I do next? I'm torn between staying in news and moving to corporate communications." |
+| A plan | "What should I do next? I'm torn between staying in teaching and moving to corporate training." |
 | Job openings | "Find jobs that match my plan." |
 | An application | "Write a resume and cover letter for this job: [paste the link]" |
 | An honest opinion | "Is this one worth applying to? [paste the link]" |
-| To log progress | "I applied to the hospital job today." or "I got an interview at Channel 5." |
+| To log progress | "I applied to the hospital job today." or "I got an interview at the bank." |
 | To know what to learn | "What skills keep coming up that I don't have?" |
-| To add something | "Add to my record: we won a regional Emmy for flood coverage and I was the line producer." |
+| To add something | "Add to my record: our team won the regional service award and I ran the project." |
 | A weekly update | "Check for new openings every Monday." |
 
 Not sure what to ask? Say "Help me with my job search" and tap a choice.
@@ -86,7 +86,7 @@ Claude sees whatever you change, and you see whatever Claude adds.
 - **Tell Claude what happens.** Say when you apply, hear back or get an interview. The skill gap check gets useful at around five applications and better after ten.
 - **Some job sites block Claude.** LinkedIn, Indeed and members-only sites often can't be read. Claude will give you a search to run yourself. If a job link won't open, paste the job description instead.
 - **It won't make things up.** Every line in your resume has to come from your career record, and Claude checks before it hands anything over. Still read every line before you send it.
-- **Test your work sample links** in a private browser window, and make sure you're allowed to share the footage.
+- **Test your work sample links** in a private browser window, and make sure you're allowed to share the work.
 - **Keep private things out.** Don't add Social Security numbers, passwords, or confidential information from your employer.
 
 ## Getting a newer version
@@ -121,6 +121,12 @@ There are two skills in the bundle.
 4. **Applications.** It compares you to the posting requirement by requirement, tells you plainly where you fall short, then writes the documents.
 
 **jobseeker-upskill** counts how often each skill comes up short across the jobs you applied to. Before it recommends anything, it asks whether you really lack the skill, or have it and never wrote it down. It suggests three things at most.
+
+## Fields
+
+The skill works for any field. It has a detailed guide for **news, video production and communications**, with checked job boards and application norms. For anything else, Claude researches your field's job boards, licenses and resume customs live, then saves what it finds in your plan.
+
+Want a guide for your field? Copy the headings in `skills/jobseeker-agent/references/fields/media.md` and fill them with facts you've checked.
 
 ## The honesty check
 
@@ -169,7 +175,7 @@ Run `package.py`, raise the version in `.claude-plugin/plugin.json`, and commit 
 
 Career records, plans, trackers and finished documents are ignored by git. Keep real personal details out of the tests and examples too.
 
-Job board details were last checked in December 2026.
+Job boards in the media guide were last checked in December 2026.
 
 ## License
 

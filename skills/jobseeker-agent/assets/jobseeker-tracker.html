@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobseeker tracker</title>
 <meta name="claude:search" content="A personal job search tracker and career record. Jobs appear as cards grouped by where each one stands. Tap a card to update it. Other views hold work experience and skills, which can be added to and edited, count the skills that keep coming up short, and list what to learn next. Also called a job board, application tracker or job pipeline.">
-<meta name="jobseeker-tracker-version" content="3">
+<meta name="jobseeker-tracker-version" content="4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
 <style>
 /* Layout idea: one narrow column of cards, grouped by where each job stands, read top to bottom on a phone. */
@@ -195,7 +195,7 @@ function computeGaps(jobs, options) {
                ["activity", "Volunteering and activities"], ["award", "Awards"]];
   var KIND_ONE = { job: "Job", freelance: "Freelance", education: "Education", activity: "Activity", award: "Award" };
   var LEVELS = [["learning", "Learning it"], ["comfortable", "Comfortable"], ["strong", "Strong"]];
-  var SKILL_GROUPS = ["Newsroom", "Editing", "Shooting", "Graphics", "Writing", "Digital", "People", "Languages", "Other"];
+  var SKILL_GROUPS = ["Tools and software", "Technical", "Communication", "People and leadership", "Organization", "Licenses and certifications", "Languages", "Other"];
 
   var state = { tab: "jobs", open: {}, jobs: [], plan: [], experience: [], facts: [], skills: [], about: null,
                 loaded: false, live: {}, focusNext: "", canSave: true, dirty: false,
@@ -504,14 +504,14 @@ function computeGaps(jobs, options) {
         create("facts", "F", { entry: entry.id, text: text, status: "confirmed", source: "added by you" }, function () {
           clearDrafts([draft]); state.focusNext = "new-" + draft;
         });
-      } }, draftField(draft, "Add something you did here", { long: true, hint: "Trained four new producers" }),
+      } }, draftField(draft, "Add something you did here", { long: true, hint: "Trained four new team members" }),
         el("button", { class: "btn primary", type: "submit", text: "Add it", disabled: !state.live.facts || !state.canSave }));
       return el("div", { class: "body" },
         el("div", { class: "row" }, editField(path, entry, "title", entry.kind === "education" ? "Degree or course" : "Title", { required: true }),
           editField(path, entry, "org", entry.kind === "education" ? "School" : "Where")),
         el("div", { class: "row" }, editField(path, entry, "start", "From", { hint: "June 2021" }), editField(path, entry, "end", "To", { hint: "Present" }),
           editField(path, entry, "location", "City")),
-        editField(path, entry, "context", "About this place or role", { long: true, hint: "Market size, team size, who you reported to" }),
+        editField(path, entry, "context", "About this place or role", { long: true, hint: "What they do, team size, who you reported to" }),
         checkButton(path, entry),
         el("div", {}, el("h3", { text: "What you did" }), facts.length ? list : el("p", { class: "hint", text: "Nothing yet. Small things count." })),
         add,
@@ -536,7 +536,7 @@ function computeGaps(jobs, options) {
       if (!data.title) return say("Add a title first.", true);
       create("experience", "E", data, function (id) { clearDrafts(keys); state.open["x-" + id] = 1; state.focusNext = "new-fact-" + id; });
     } }, draftSelect("exp-kind", "What kind?", Object.keys(KIND_ONE).map(function (k) { return [k, KIND_ONE[k]]; })),
-      draftField("exp-title", "Job title, degree or award", { hint: "News Producer" }), draftField("exp-org", "Where", { hint: "Station, company or school" }),
+      draftField("exp-title", "Job title, degree or award", { hint: "Project Coordinator" }), draftField("exp-org", "Where", { hint: "Company, school or group" }),
       el("div", { class: "row" }, draftField("exp-start", "From", { hint: "June 2021" }), draftField("exp-end", "To", { hint: "Present" })),
       el("button", { class: "btn primary", type: "submit", text: "Add this", disabled: !state.live.experience || !state.canSave }));
     view.appendChild(el("details", { class: "add", open: !entries.length || keys.some(function (k) { return state.drafts[k]; }) },
@@ -564,7 +564,7 @@ function computeGaps(jobs, options) {
   }
   function aboutCard() {
     var fields = [["name", "Your name"], ["city", "City and state"], ["email", "Email"], ["phone", "Phone"],
-      ["links", "Links: LinkedIn, reel, portfolio", 1], ["looking_for", "What you want: hours, places, pay, deal breakers. Never goes in a resume.", 1],
+      ["links", "Links: LinkedIn, portfolio, website", 1], ["looking_for", "What you want: hours, places, pay, deal breakers. Never goes in a resume.", 1],
       ["notes", "Anything else Claude should know", 1]];
     var about = state.about || {}, box = el("div", { class: "body" });
     fields.forEach(function (f) {
@@ -592,12 +592,12 @@ function computeGaps(jobs, options) {
       if (!data.name) return say("Type the skill first.", true);
       if (skills.some(function (skill) { return (skill.name || "").toLowerCase() === data.name.toLowerCase(); }))
         return say("You already have " + data.name + " in your list.", true);
-      data.group = data.group || "Newsroom"; data.level = data.level || "comfortable"; data.status = "confirmed";
+      data.group = data.group || SKILL_GROUPS[0]; data.level = data.level || "comfortable"; data.status = "confirmed";
       create("skills", "S", data, function () { clearDrafts(["skill-name", "skill-note"]); state.focusNext = "new-skill-name"; });
-    } }, draftField("skill-name", "Skill or tool", { hint: "Adobe Premiere" }),
+    } }, draftField("skill-name", "Skill or tool", { hint: "Excel" }),
       el("div", { class: "row" }, draftSelect("skill-group", "Kind", SKILL_GROUPS.map(function (g) { return [g, g]; })),
         draftSelect("skill-level", "How well?", [LEVELS[1], LEVELS[2], LEVELS[0]])),
-      draftField("skill-note", "Where you used it (optional)", { hint: "Cut promos every week at WEXA" }),
+      draftField("skill-note", "Where you used it (optional)", { hint: "Built the weekly sales report" }),
       el("button", { class: "btn primary", type: "submit", text: "Add this skill", disabled: !state.live.skills || !state.canSave }));
     view.appendChild(el("details", { class: "add", open: !skills.length || !!(state.drafts["skill-name"] || state.drafts["skill-note"]) || state.focusNext === "new-skill-name" },
       el("summary", { text: "Add a skill" }), form));

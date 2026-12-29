@@ -14,7 +14,7 @@
 
    Then log the job, the full posting text and every requirement in the job tracker, following `tracker-format.md`. Do this even for requirements they meet, and even if they decide not to apply (status `passed`). The `jobseeker-upskill` skill depends on these rows to spot repeated gaps.
 5. **Draft**, build with the script, run the claim review, look at the result, fix, deliver.
-6. **Hand over** the files, the gaps they may be asked about, any materials only they can supply (reel link, references). Leave the tracker status at `drafting` until the user says they sent it, then set `applied` and the date.
+6. **Hand over** the files, the gaps they may be asked about, any materials only they can supply (work samples, references). Leave the tracker status at `drafting` until the user says they sent it, then set `applied` and the date.
 
 ## What each sector expects
 
@@ -22,25 +22,29 @@ General conventions for the United States. Research other countries: photos, len
 
 | Sector | Length | Order | Work samples | Letter |
 |---|---|---|---|---|
-| TV and digital news | 1 page, 2 for senior roles | Header with links, experience, skills and systems, awards, education | Link to a recent full newscast or segments, in the header. Some postings call it a "reel" even for producers | Short. Show you have watched the station |
-| Freelance and crew production | 1 page | Header with links, credits by role, skills and kit | Reel or project links essential | Brief email |
-| Corporate video | 1 to 2 pages | Header, summary, experience, tools, education | Portfolio of three to six pieces, each with role stated | Standard |
-| Corporate communications and PR | 1 to 2 pages | Header, summary, experience with outcomes, skills, education | Writing samples, plus selected video | Matters: it is a writing sample |
+| Most private-sector jobs | 1 page, 2 with long experience | Header, summary if useful, experience, skills, education | Only if asked | Short, if there is a place for one |
+| Technology | 1 to 2 pages | Header with links, skills, experience, projects, education | Code or project links help | Often optional |
+| Design and creative | 1 page | Header with portfolio link, experience, tools, education | Portfolio essential, each piece with role stated | Short |
+| Healthcare and other licensed work | 1 to 2 pages | Header, licenses and certifications, experience, education | Rarely | Short |
+| Schools | 1 to 2 pages | Header, certifications, experience, education | Lesson samples if asked | Usually expected |
+| Trades, hospitality and retail | 1 page | Header, licenses and tickets, experience, skills | Photos of work for some trades | Often not needed |
 | Government | As the posting states. Often longer and very literal | Match the announcement's wording. Include hours and dates if asked | As requested | As requested |
 | University staff | 1 to 2 pages | As corporate | Portfolio | Usually expected |
 | Academic teaching or research | CV, no page limit | Education, positions, teaching, publications or creative work, service, awards | As requested | Yes, plus statements if asked |
 
 "CV" means a full academic record in the United States and usually a two-page resume in the UK and Ireland. Check which one is meant.
 
-**Producer samples.** A line producer's work is the whole show, so offer a full newscast or a strong block, not a montage. Suggest a one-line note on each sample saying what they were responsible for. The user must check that links open without a login and that they are allowed to share the material.
+The matching guide in `fields/` has more detail for its sectors and wins over this table. For a field with no guide, use the "Field notes" in the plan, or research it as `fields/README.md` describes.
+
+**Work samples.** Say what the user was responsible for on each one. The user must check that links open without a login and that they are allowed to share the material.
 
 ## Resume rules
 
 - Put the best evidence for this posting in the top third.
 - Bullets: what was done, at what scale, and what came of it. Start with a verb. One or two lines each. Four to six for the most recent relevant job, fewer for older ones.
 - Use the posting's own words where they are true. If it says "internal communications" and the bank shows that work, use that phrase. Do not stuff keywords or hide text.
-- Include market and station context, for example "WXYZ (ABC), market 45", since news readers look for it. Outside news, explain it: "ABC affiliate serving 900,000 homes", only if the bank has the figure.
-- A summary helps in a career change: two or three lines linking the background to the role. Skip it for a straightforward news move.
+- Give context an outsider needs: what the employer does and its size, for example "regional hospital, 400 beds", only if the record has the figure.
+- A summary helps in a career change: two or three lines linking the background to the role. Skip it for a straightforward move in the same field.
 - Reverse chronological order. Avoid purely skills-based layouts, which look like something is being hidden.
 - Single column, standard headings, no text boxes, tables, icons or photos. Application systems can misread them.
 - Do not add "References available on request". Provide references if the posting asks.
@@ -51,7 +55,7 @@ Under 300 words, three or four paragraphs:
 
 1. The role, and the single strongest reason they fit. No throat-clearing.
 2. One specific story from the bank that proves it.
-3. Why this employer, using something real and current that you looked up. For a station, refer to its actual coverage, and ask the user to confirm it matches what they have seen.
+3. Why this employer, using something real and current that you looked up. Ask the user to confirm it matches what they know.
 4. If changing fields, name the change directly and say why it makes sense. Close simply.
 
 It should sound like the user. Use their own phrasing from the interview, and ask for a writing sample if you have none. Do not claim they watch, read or admire something unless they said so.

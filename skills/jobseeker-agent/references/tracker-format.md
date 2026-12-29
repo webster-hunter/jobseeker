@@ -11,7 +11,7 @@ The document ID is the job ID: `J001`, `J002` and so on. Use the next free numbe
 | Field | Contents |
 |---|---|
 | `title`, `company` | As posted |
-| `lane` | From the plan, such as "News" or "Corporate communications" |
+| `lane` | From the plan, such as "Teaching" or "Corporate training" |
 | `status` | One of the values below |
 | `applied`, `deadline`, `next_step_date` | YYYY-MM-DD, or left out |
 | `next_step`, `location`, `pay`, `contact`, `files_sent`, `notes` | Plain text, or left out |
@@ -26,14 +26,14 @@ Status values: `shortlisted`, `drafting`, `passed` (decided not to apply), `appl
 
 ```json
 {"skill": "Internal communications", "type": "required", "kind": "experience", "rating": "partial",
- "evidence": "Weekly newsroom newsletter [F006]", "wording": "experience with employee communications"}
+ "evidence": "Weekly staff newsletter [F006]", "wording": "experience with employee communications"}
 ```
 
 - `type` is `required` or `preferred`. `kind` is `skill`, `tool`, `experience` or `credential`. `rating` is `strong`, `partial` or `gap`, judged against the career record. The counts skip any entry with a different value.
 - Log every distinct requirement, including the ones the user meets. Without those, nobody can tell how often a skill is asked for.
 - Leave out boilerplate such as "team player" unless the posting makes a point of it.
-- **Reuse skill names.** Read the names already in the tracker first. "Adobe Premiere", "Premiere Pro" and "video editing in Premiere" should be one name, or the pattern disappears. Keep truly different things apart: "Media relations" is not "Internal communications".
-- Split compound lines: "Premiere and After Effects" is two entries.
+- **Reuse skill names.** Read the names already in the tracker first. "Excel", "Microsoft Excel" and "advanced spreadsheets in Excel" should be one name, or the pattern disappears. Keep truly different things apart: "Bookkeeping" is not "Financial analysis".
+- Split compound lines: "Excel and Tableau" is two entries.
 
 ## Things to learn: collection `upskill`, one document per item
 

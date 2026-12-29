@@ -45,8 +45,8 @@ class BuildTest(unittest.TestCase):
     def test_claim_sheet_pairs_lines_with_facts(self):
         self.assertEqual(self.build(self.resume).returncode, 0)
         sheet = (self.dir / "out" / (self.resume["file_name"] + "_claim_check.md")).read_text()
-        self.assertIn("| Trained 4 new producers on writing, timing and control room procedure. "
-                      "| F003: Trained four new producers |", sheet)
+        self.assertIn("| Trained 4 new coordinators on scheduling, records and front desk procedure. "
+                      "| F003: Trained four new coordinators |", sheet)
         self.assertNotIn("interview)", sheet)  # source notes stay out
 
     def test_claim_sheet_flags_lines_without_facts(self):
@@ -71,12 +71,12 @@ class BuildTest(unittest.TestCase):
     def page_bank(self, level="strong"):
         """The same career record as the tracker page stores it."""
         data = {
-            "experience": [{"id": "E001", "data": {"title": "News Producer", "org": "WEXA-TV (fictional)", "start": "June 2021", "status": "confirmed"}},
-                           {"id": "E002", "title": "B.A. Journalism", "org": "Example State University", "end": "2021", "status": "confirmed"},
+            "experience": [{"id": "E001", "data": {"title": "Operations Coordinator", "org": "Example Clinic (fictional)", "start": "June 2021", "status": "confirmed"}},
+                           {"id": "E002", "title": "B.A. Business", "org": "Example State University", "end": "2021", "status": "confirmed"},
                            {"id": "E003", "removed": True}],
-            "facts": [{"id": "F002", "entry": "E001", "text": "Produces weekday newscast, 30 minutes", "status": "confirmed"},
-                      {"id": "F003", "entry": "E001", "text": "Trained four new producers", "status": "confirmed"}],
-            "skills": [{"id": "S001", "name": "ENPS", "level": level, "status": "confirmed"}],
+            "facts": [{"id": "F002", "entry": "E001", "text": "Runs the weekday staff briefing, 30 minutes", "status": "confirmed"},
+                      {"id": "F003", "entry": "E001", "text": "Trained four new coordinators", "status": "confirmed"}],
+            "skills": [{"id": "S001", "name": "Epic", "level": level, "status": "confirmed"}],
         }
         paths = []
         for i, (name, rows) in enumerate(data.items()):
@@ -103,15 +103,15 @@ class BuildTest(unittest.TestCase):
     def test_skill_being_learned_must_be_labeled(self):
         paths = self.page_bank(level="learning")
         self.assertIn("S001 is learning, not confirmed", self.build_from_page(paths).stdout)
-        self.resume["sections"][1]["items"][0]["text"] = "ENPS (learning)"
+        self.resume["sections"][1]["items"][0]["text"] = "Epic (learning)"
         self.assertEqual(self.build_from_page(paths).returncode, 0)
 
     def test_job_title_must_match_the_record(self):
         paths = self.page_bank()
         entry = self.resume["sections"][0]["entries"][0]
-        entry["title"] = "Senior News Producer"
+        entry["title"] = "Senior Operations Coordinator"
         self.assertIn("does not match the record", self.build_from_page(paths).stdout)
-        entry["title"] = "News Producer (daily live programming)"
+        entry["title"] = "Operations Coordinator (daily clinic service)"
         self.assertEqual(self.build_from_page(paths).returncode, 0)
 
     def test_removed_item_cannot_be_cited(self):
@@ -120,11 +120,11 @@ class BuildTest(unittest.TestCase):
         self.assertIn("E003 is not in the bank", self.build_from_page(paths).stdout)
 
     def test_blocks_number_not_in_bank(self):
-        self.bullet()["text"] = "Trained 9 new producers."
+        self.bullet()["text"] = "Trained 9 new coordinators."
         self.assert_blocked("9 not in the cited facts")
 
     def test_blocks_unverified_fact(self):
-        self.bullet().update(text="Grew page views 40%.", refs=["F006"])
+        self.bullet().update(text="Cut order errors 40%.", refs=["F006"])
         self.assert_blocked("F006 is unverified")
 
     def test_blocks_unknown_fact(self):

@@ -1,43 +1,18 @@
 # Stage 3: Find openings
 
-## Boards
+## Where to look
 
-Checked December 2026. "Seen live" means recent listings were visible then. Others are well known but could not be confirmed, so check before recommending. Prices change: confirm before the user pays for anything.
+1. **Employers' own careers pages** from the plan. The most reliable source, and the right place to apply.
+2. **Boards for the field.** Use the matching guide in `fields/`, or the "Field notes" in the plan. If there is neither, find them as `fields/README.md` describes.
+3. **Boards by sector:**
+   - Government: usajobs.gov and governmentjobs.com
+   - Higher education: higheredjobs.com
+   - Nonprofit: idealist.org
+   - Apprenticeships and trades: apprenticeship.gov, and local union halls
+   - State job banks: search "[state] job bank"
+4. **General boards:** LinkedIn and Indeed, because many roles never reach a niche board.
 
-### News and broadcast
-| Board | Address | Notes |
-|---|---|---|
-| TVJobs | tvjobs.com | Seen live. Long-running broadcast board, with a salary database |
-| JournalismJobs | journalismjobs.com | Seen live. Has TV/radio and communications/PR categories |
-| RTDNA Career Center | careers.rtdna.org | Seen live. Trade association for broadcast and digital news |
-| EntertainmentCareers.Net | entertainmentcareers.net | Seen live. Many local news producer posts |
-| ShowbizJobs | showbizjobs.com | Seen live. Carries station group listings |
-| State broadcasters associations | search "[state] broadcasters association jobs" | Texas (tab.org), Indiana, Missouri and Wisconsin seen live. Good for a specific region |
-| CareerPage | careerpage.org | National job bank run by the state associations. Not confirmed |
-| Medialine | medialinetalent.com | TV job bank. Could not be reached when checked |
-
-### Video production
-| Board | Address | Notes |
-|---|---|---|
-| ProductionHUB | productionhub.com/jobs | Seen live. Commercial, corporate and freelance video |
-| Staff Me Up | staffmeup.com | Film, TV and crew. Free accounts limit applications |
-| Mandy | mandy.com | Crew and production. Applying generally needs a paid plan |
-
-### Communications
-| Board | Address | Notes |
-|---|---|---|
-| PRSA Jobcenter | jobs.prsa.org | Seen live. Corporate, agency, university and nonprofit |
-| Ragan Talent Hub | ragan.com/talenthub | Seen live. Internal and corporate communications. Some posts are old, so check dates |
-| Mediabistro | mediabistro.com | Media, content and marketing. Free to search |
-
-### Across all lanes
-- LinkedIn and Indeed, because many corporate roles never reach a niche board.
-- Government: usajobs.gov and governmentjobs.com, for public information officer and public affairs roles.
-- Higher education: higheredjobs.com, for university communications and video.
-- Nonprofit: idealist.org.
-- Employers' own careers pages from the target plan. These are the most reliable source and the right place to apply.
-
-For any other field, run "[field] job board" and "[field] professional association careers", then keep the boards that show recent dated listings.
+Check that a board shows recent listings before recommending it, and confirm the price before the user pays for anything.
 
 ## Search method
 
@@ -45,7 +20,7 @@ Search is the stage that can run in parallel. Each source can be searched withou
 
 ### 1. Plan
 
-Take titles, markets, companies and search terms from the plan. If there is no plan, ask for title, place and any deal breakers. List the sources: target companies' careers pages, the niche boards for their lanes, sector boards, and general boards.
+Take titles, markets, companies and search terms from the plan. If there is no plan, ask for title, place and any deal breakers. List the sources: target companies' careers pages, the boards for their field, sector boards, and general boards.
 
 ### 2. Choose a mode
 

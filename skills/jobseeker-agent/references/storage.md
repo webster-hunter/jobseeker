@@ -56,7 +56,7 @@ It lives in four collections on the page. The user edits it in the "Experience" 
 
 - `status` is `confirmed` or `unverified`. The page shows "Please check" on anything unverified, with a button to confirm it.
 - Dates are plain text such as "June 2021" and "Present".
-- `group` for skills is one of: Newsroom, Editing, Shooting, Graphics, Writing, Digital, People, Languages, Other.
+- `group` for skills is one of: Tools and software, Technical, Communication, People and leadership, Organization, Licenses and certifications, Languages, Other. Add another only when the user's field really needs it: the page shows any group it finds.
 - `looking_for` and `notes` are private and never go in an application. Keep stories, voice notes and open questions in `notes`.
 - **IDs are never reused.** Take the number after the highest one in the collection, counting removed items. A document that says only `removed: true` is something the user took out: leave it, and do not restore it.
 - Read a document just before changing it, change only the fields you mean to, and let the user's edits win.

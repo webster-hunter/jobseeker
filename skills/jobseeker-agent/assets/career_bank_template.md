@@ -5,14 +5,14 @@ Last updated: YYYY-MM-DD
 Fact format: - [F001] One fact (confirmed; where it came from)
 
 ## Contact and links
-City and state, email, phone, LinkedIn, portfolio or reel. No street address needed.
+City and state, email, phone, LinkedIn, portfolio. No street address needed.
 
 ## Snapshot
 Three lines: what they do, level, what they are known for.
 
 ## Professional experience
 ### Job title, Employer, Location (Month YYYY to Month YYYY)
-Context: network, market and rank, team size, who they reported to.
+Context: what the employer does, its size, team size, who they reported to.
 
 ## Freelance and independent work
 
@@ -24,7 +24,7 @@ Context: network, market and rank, team size, who they reported to.
 State the person's exact role on each winning entry.
 
 ## Skills and systems
-Group by: newsroom, editing, graphics, shooting, digital and analytics, languages. Add level and last used.
+Group by: tools and software, technical, communication, people and leadership, organization, licenses and certifications, languages. Add level and last used.
 
 ## Work samples
 Title, date, link, what they were responsible for, whether it can be shared publicly.

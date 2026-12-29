@@ -38,7 +38,7 @@ If the tracker is in CSV files, pass `applications.csv requirements.csv` instead
 
 Use the script instead of counting by eye, which goes wrong past a handful of jobs. By default it counts only jobs actually applied to. Options:
 
-- `--lane "Corporate communications"` for one lane. When the user is applying in several, run each lane separately as well: a gap in one can be irrelevant in another.
+- `--lane "Corporate training"` for one lane. When the user is applying in several, run each lane separately as well: a gap in one can be irrelevant in another.
 - `--include-passed` adds jobs they decided not to apply to. Worth a look, because people skip jobs over the very gaps this skill is looking for.
 
 It sorts skills into **consistent** (short in at least 3 jobs and 30% of the total), **emerging** (2 or more jobs) and **one-off**. With fewer than 5 jobs, call everything early signals.
@@ -68,7 +68,7 @@ Choose at most three. A list of ten is a list nobody starts. Weigh:
 - how quickly they could show credible proof
 - whether it is a true gap or only a preference in the posting
 
-Prefer, in this order: something they can do in their current job, a real project for a nonprofit or small business, a portfolio piece, a short course, a certification, a degree. Employers in media and communications mostly judge work samples, so a course that produces nothing to show is weak on its own. Recommend a paid credential only if postings in the tracker ask for it by name.
+Prefer, in this order: something they can do in their current job, a real project for a nonprofit or small business, a portfolio piece, a short course, a certification, a degree. In most fields a course that produces nothing to show is weak on its own. Licensed and regulated work is the exception: there, a required credential comes first and nothing replaces it. Otherwise, recommend a paid credential only if postings in the tracker ask for it by name.
 
 Search live for courses and prices, give the date checked, and prefer free or library-provided options when they are good enough. Do not invent course names, prices or durations.
 

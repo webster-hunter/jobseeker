@@ -2,14 +2,36 @@
   "type": "letter",
   "file_name": "Rivera_Sam_ExampleHealth_Letter",
   "name": "Sam Rivera",
-  "contact": ["Columbus, OH", "555-0100", "sam@example.com"],
-  "links": [{"label": "Portfolio", "url": "https://example.com/samrivera"}],
+  "contact": [
+    "Columbus, OH",
+    "555-0100",
+    "sam@example.com"
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://example.com/samrivera"
+    }
+  ],
   "date": "January 5, 2027",
-  "recipient": ["Hiring Manager", "Example Health"],
+  "recipient": [
+    "Hiring Manager",
+    "Example Health"
+  ],
   "salutation": "Dear Hiring Manager,",
   "paragraphs": [
-    {"text": "Every weekday I turn a blank page into 30 minutes of live television. Your Internal Communications Specialist role asks for clear writing on a deadline, and that is my whole job.", "refs": ["F002"]},
-    {"text": "The posting describes a new video series for staff across several hospitals. I would like to talk about how it could work.", "refs": ["none"]}
+    {
+      "text": "Every weekday I run a 30-minute briefing that gets a whole clinic ready for the day. Your Training Specialist role asks for clear teaching on a deadline, and that is a large part of my job.",
+      "refs": [
+        "F002"
+      ]
+    },
+    {
+      "text": "The posting describes a new onboarding program for staff across several hospitals. I would like to talk about how it could work.",
+      "refs": [
+        "none"
+      ]
+    }
   ],
   "closing": "Sincerely,"
 }

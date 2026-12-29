@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plans-for-unlisted-field
+expected_outcome: |
+  Suggests lanes outside bedside nursing rated honestly against the record, using live research for a field with no guide, with no news or media content.
+context:
+  scaffold_script: place-files.sh
