@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Count which skills keep coming up short across job applications.
 
-Usage: python analyze_gaps.py applications.csv requirements.csv [--lane NAME] [--include-passed]
+Usage: python analyze_gaps.py jobs.json [--lane NAME] [--include-passed]
+       python analyze_gaps.py applications.csv requirements.csv [--lane NAME] [--include-passed]
+
+jobs.json is the tracker page's "jobs" collection: a JSON array, or one JSON object per line.
+The counting rules here must match computeGaps in the tracker page. A test compares them.
 """
 import argparse
 import csv
+import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -31,6 +36,32 @@ def read(path, columns):
     if missing:
         fail(f"{path.name} is missing column(s): {', '.join(missing)}")
     return [row for row in rows if any(row.values())]
+
+
+def read_json(path):
+    """Turn the tracker page's jobs into the same rows the CSV files give."""
+    if not path.is_file():
+        fail(f"File not found: {path}")
+    text = path.read_text(encoding="utf-8-sig").strip()
+    try:
+        found = json.loads(text) if text.startswith("[") else [json.loads(x) for x in text.splitlines() if x.strip()]
+    except ValueError as error:
+        fail(f"{path.name} is not valid JSON: {error}")
+    applications, requirements = [], []
+    for item in found:
+        job = item.get("data") if isinstance(item, dict) and isinstance(item.get("data"), dict) else item
+        if not isinstance(job, dict):
+            fail(f"{path.name}: every entry must be a job")
+        job_id = str(item.get("id") or job.get("id") or "")
+        if not job_id:
+            fail(f"{path.name}: a job has no id")
+        notes = str(job.get("notes") or "") + (" reached interview" if job.get("reached_interview") is True else "")
+        applications.append({"job id": job_id, "status": str(job.get("status") or ""),
+                             "lane": str(job.get("lane") or ""), "notes": notes})
+        for req in job.get("requirements") or []:
+            if isinstance(req, dict):
+                requirements.append({"job id": job_id, **{k: str(req.get(k) or "").strip() for k in ("skill", "type", "rating")}})
+    return applications, requirements
 
 
 def select_jobs(rows, lane, include_passed):
@@ -76,13 +107,16 @@ def tally(rows, jobs, known_jobs, warnings):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("applications", type=Path)
-    parser.add_argument("requirements", type=Path)
+    parser.add_argument("requirements", type=Path, nargs="?")
     parser.add_argument("--lane")
     parser.add_argument("--include-passed", action="store_true")
     args = parser.parse_args()
 
-    applications = read(args.applications, ["job id", "status"])
-    requirements = read(args.requirements, ["job id", "skill", "type", "rating"])
+    if args.requirements:
+        applications = read(args.applications, ["job id", "status"])
+        requirements = read(args.requirements, ["job id", "skill", "type", "rating"])
+    else:
+        applications, requirements = read_json(args.applications)
     jobs, known_jobs, warnings = select_jobs(applications, args.lane, args.include_passed)
     skills, names, covered = tally(requirements, jobs, known_jobs, warnings)
     total = len(covered)

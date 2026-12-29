@@ -1,0 +1,11 @@
+[
+ {"id":"J001","title":"Internal Communications Specialist","company":"Example Health","location":"Columbus, OH","lane":"Comms","status":"rejected","applied":"2026-10-01","reached_interview":true,"requirements":[{"skill":"Campaign measurement","type":"required","rating":"gap"},{"skill":"campaign  measurement","type":"preferred","rating":"partial"}]},
+ {"id":"J002","title":"Communications Specialist","company":"Example University","location":"Columbus, OH","lane":"Comms","status":"applied","applied":"2026-10-05","requirements":[{"skill":"Campaign Measurement","type":"required","rating":"gap"}]},
+ {"id":"J003","title":"Communications Manager","company":"Example Utility","lane":"Comms","status":"no response","applied":"2026-10-09","requirements":[{"skill":"Campaign measurement","type":"preferred","rating":"partial"},{"skill":"SharePoint","type":"preferred","rating":"gap"}]},
+ {"id":"J004","title":"Corporate Video Producer","company":"Example Bank","location":"Remote","lane":"Video","status":"interview","applied":"2026-10-12","next_step":"Send thank-you note","next_step_date":"2026-10-20","requirements":[{"skill":"After Effects","type":"required","rating":"gap"}]},
+ {"id":"J005","title":"Video Producer","company":"Example Agency","lane":"Video","status":"rejected","applied":"2026-10-15","requirements":[{"skill":"After Effects","type":"preferred","rating":"partial"},{"skill":"Live production","type":"required","rating":"strong"}]},
+ {"id":"J006","title":"Senior Producer","company":"WEXA (fictional)","lane":"News","status":"applied","applied":"2026-10-20","link":"https://example.com/jobs/6","requirements":[{"skill":"Live production","type":"required","rating":"strong"},{"skill":"Bad row","type":"required","rating":"maybe"}]},
+ {"id":"J007","title":"Content Strategist","company":"Example Co","lane":"Comms","status":"passed","requirements":[{"skill":"SharePoint","type":"required","rating":"gap"}]},
+ {"id":"J008","title":"<img src=x onerror=window.pwned=1> Producer","company":"WEXB (fictional)","lane":"News","status":"shortlisted","link":"javascript:alert(1)","requirements":[{"skill":"After Effects","type":"required","rating":"gap"}]},
+ {"id":"J009","title":"Producer","company":"WEXC (fictional)","lane":"News","status":"applied","applied":"2026-10-22","requirements":[]}
+]

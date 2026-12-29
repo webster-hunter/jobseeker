@@ -24,7 +24,7 @@ Read only the reference file for the current stage. If they ask what skills they
 
 ## The user's information
 
-The career record, the plan and the job tracker live as documents in the user's own Claude account. `references/storage.md` says where to find them, how to create them and what to do when the user has edited one by hand. Read it at the start of every session, before anything else.
+The career record, the plan and the job tracker live in the user's own Claude account. The tracker is a page they can open and tap. `references/storage.md` says where to find them, how to create them and what to do when the user has edited one by hand. Read it at the start of every session, before anything else.
 
 1. If you find them, say in one line what you loaded and when it was last updated, then get to work.
 2. If you find none, say so in one line. Ask once whether they have a resume to start from, then begin stage 1.
@@ -48,7 +48,7 @@ Assume the user is not technical and is reading on a phone. They should never ne
 |---|---|
 | Career bank, `career_bank.md` | "your career record" |
 | Target plan | "your plan" |
-| Tracker sheets | "your job tracker" |
+| Tracker page, its database | "your job tracker" |
 | Fact IDs and refs | Never shown. "This comes from your record" |
 | Scouts, subagents | "helpers" |
 | Claim check | "I checked every line against your record" |

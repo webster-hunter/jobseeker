@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobseeker tracker</title>
+<meta name="claude:search" content="A personal job search tracker. Jobs appear as cards grouped by where each one stands: saved, working on it, applied, interview, offer or closed. Tap a card to update where it stands, set a next step or add notes. A second view counts which skills keep coming up short across applications, and a third lists what to learn next. Also called a job board, application tracker or job pipeline.">
+<meta name="jobseeker-tracker-version" content="1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout idea: one narrow column of cards, grouped by where each job stands, read top to bottom on a phone. */
+:root{--bg:#f3f5f7;--surface:#fff;--ink:#15212c;--muted:#566574;--line:#d5dce3;--accent:#0a6a8a;--accent-ink:#fff;
+  --good:#1c7448;--warn:#8f5d00;--crit:#ad342b;--tint:#e8eef2;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--label:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f161c;--surface:#18222b;--ink:#e7eef3;--muted:#95a5b3;--line:#2b3945;--accent:#62c4e2;--accent-ink:#06202a;--good:#62cc96;--warn:#e6b656;--crit:#f18d83;--tint:#202d38}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f161c;--surface:#18222b;--ink:#e7eef3;--muted:#95a5b3;--line:#2b3945;--accent:#62c4e2;--accent-ink:#06202a;--good:#62cc96;--warn:#e6b656;--crit:#f18d83;--tint:#202d38}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:16px}
+header h1{font:600 1.5rem/1.2 var(--label);margin:0;text-wrap:balance}
+#summary{color:var(--muted);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font:500 1rem var(--label);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+#notice{margin:0;padding:10px 12px;border-radius:8px;background:var(--tint);color:var(--ink)}
+#install{margin-top:10px}
+#notice[hidden],#install[hidden]{display:none}
+#notice.bad{border-left:4px solid var(--crit)}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Job tracker</h1>
+    <p id="summary">Loading your jobs…</p>
+    <button id="install" class="btn" type="button" hidden>Put this on my computer</button>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-jobs" data-tab="jobs" aria-selected="true">Jobs</button>
+    <button role="tab" id="tab-gaps" data-tab="gaps" aria-selected="false">Skill gaps</button>
+    <button role="tab" id="tab-plan" data-tab="plan" aria-selected="false">To learn</button>
+  </nav>
+  <p id="notice" role="status" hidden></p>
+
+<style>
+#view{display:flex;flex-direction:column;gap:20px}
+.group h2{font:600 .85rem var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;gap:8px;align-items:baseline}
+.group h2 span{font-variant-numeric:tabular-nums}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px}
+.card.s-live{border-left-color:var(--good)}.card.s-applied{border-left-color:var(--accent)}.card.s-working{border-left-color:var(--warn)}
+.card>summary{list-style:none;cursor:pointer;padding:12px;display:flex;flex-direction:column;gap:4px}
+.card>summary::-webkit-details-marker{display:none}
+.card .title{font-weight:600;overflow-wrap:anywhere}
+.card .where{color:var(--muted);overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{font:500 .8rem var(--label);padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.chip.good{color:var(--good)}.chip.warn{color:var(--warn)}.chip.crit{color:var(--crit)}
+.body{padding:0 12px 12px;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+.body h3{font:600 .8rem var(--label);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices button,.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+.choices button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1 1 160px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+input[type=text],input[type=url],input[type=date],textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:72px;resize:vertical}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+dl.facts dt{color:var(--muted)}dl.facts dd{margin:0;overflow-wrap:anywhere}
+a{color:var(--accent)}
+ul.reqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.reqs li{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+ul.reqs .skill{overflow-wrap:anywhere}
+ul.reqs small{color:var(--muted)}
+.say{background:var(--tint);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.say p{margin:0}.say q{font-style:italic}
+.say .btn{align-self:flex-start}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.empty p{margin:0}
+details.add>summary{cursor:pointer;color:var(--accent);font-weight:500;padding:8px 0}
+details.add form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.gap-row{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.gap-row .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.gap-row .name{font-weight:600;overflow-wrap:anywhere}
+.gap-row .count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:999px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--crit);border-radius:999px}
+.gap-row.emerging .bar i{background:var(--warn)}.gap-row.oneoff .bar i{background:var(--muted)}
+.gap-row small,.hint{color:var(--muted)}
+.hint{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.filters label{display:flex;gap:6px;align-items:center}
+.filters select{width:auto}
+</style>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<script>
+"use strict";
+/* gaps:start  This block must give the same counts as scripts/analyze_gaps.py in jobseeker-upskill. A test compares them. */
+var APPLIED = ["applied", "interview", "offer", "rejected", "no response", "withdrawn"];
+var RATING = { strong: 0, partial: 1, gap: 2 };
+function reachedInterview(job) {
+  return job.status === "interview" || job.status === "offer" || job.reached_interview === true ||
+    /reached interview/i.test(job.notes || "");
+}
+function computeGaps(jobs, options) {
+  options = options || {};
+  var wanted = APPLIED.concat(options.includePassed ? ["passed"] : []);
+  var lane = (options.lane || "").toLowerCase();
+  var picked = jobs.filter(function (job) {
+    return wanted.indexOf((job.status || "").toLowerCase()) >= 0 && (!lane || (job.lane || "").toLowerCase() === lane);
+  });
+  var skills = {}, names = {}, covered = {}, leftOut = [];
+  picked.forEach(function (job) {
+    var usable = 0;
+    (Array.isArray(job.requirements) ? job.requirements : []).forEach(function (req) {
+      var skill = String(req.skill || "").trim().split(/\s+/).join(" ");
+      var rating = String(req.rating || "").toLowerCase(), type = String(req.type || "").toLowerCase();
+      if (!skill || !(rating in RATING) || (type !== "required" && type !== "preferred")) return;
+      usable += 1;
+      var key = skill.toLowerCase();
+      if (!(key in names)) names[key] = skill;
+      skills[key] = skills[key] || {};
+      var old = skills[key][job.id] || { rating: "strong", required: false };
+      skills[key][job.id] = {
+        rating: RATING[rating] > RATING[old.rating] ? rating : old.rating,
+        required: old.required || type === "required"
+      };
+    });
+    if (usable) covered[job.id] = job; else leftOut.push(job.id);
+  });
+  var total = Object.keys(covered).length;
+  var groups = { consistent: [], emerging: [], oneoff: [] }, met = [];
+  Object.keys(skills).forEach(function (key) {
+    var byJob = skills[key], ids = Object.keys(byJob);
+    var short = ids.filter(function (id) { return byJob[id].rating !== "strong"; });
+    if (!short.length) { met.push({ skill: names[key], asked: ids.length }); return; }
+    var row = {
+      skill: names[key], short: short.length, asked: ids.length,
+      gap: short.filter(function (id) { return byJob[id].rating === "gap"; }).length,
+      required: short.filter(function (id) { return byJob[id].required; }).length,
+      interviews: short.filter(function (id) { return reachedInterview(covered[id]); }).length
+    };
+    var group = row.short >= 3 && row.short / total >= 0.30 ? "consistent" : row.short >= 2 ? "emerging" : "oneoff";
+    groups[group].push(row);
+  });
+  Object.keys(groups).forEach(function (group) {
+    groups[group].sort(function (a, b) {
+      return b.required - a.required || b.short - a.short || b.gap - a.gap ||
+        (a.skill.toLowerCase() < b.skill.toLowerCase() ? -1 : 1);
+    });
+  });
+  return {
+    total: total, leftOut: leftOut.sort(), groups: groups, met: met,
+    interviews: Object.keys(covered).filter(function (id) { return reachedInterview(covered[id]); }).length
+  };
+}
+/* gaps:end */
+</script>
+
+<script>
+"use strict";
+(function () {
+  var STATUS = {
+    shortlisted: ["Saved", "saved"], drafting: ["Working on it", "working"], applied: ["Applied", "applied"],
+    interview: ["Interview", "live"], offer: ["Offer", "live"], rejected: ["Not selected", "closed"],
+    "no response": ["No reply", "closed"], withdrawn: ["Withdrew", "closed"], passed: ["Skipped", "closed"]
+  };
+  var GROUPS = [["live", "Interviews and offers"], ["applied", "Applied"], ["working", "Working on it"],
+                ["saved", "Saved"], ["closed", "Closed"]];
+  var RATING_LABEL = { strong: ["You have it", "good"], partial: ["Partly", "warn"], gap: ["Missing", "crit"] };
+  var PLAN_STATUS = [["suggested", "Suggested"], ["in progress", "In progress"], ["done", "Done"], ["dropped", "Dropped"]];
+  var TABS = ["jobs", "gaps", "plan"];
+
+  var state = { tab: "jobs", open: {}, jobs: [], plan: [], loaded: false, live: false, canSave: true, dirty: false,
+                lane: "", includePassed: false, draft: { title: "", company: "", link: "" } };
+  var db = null, writes = {};
+  var view = document.getElementById("view"), notice = document.getElementById("notice");
+
+  // ---------- small helpers ----------
+  function el(tag, props) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (value === null || value === undefined || value === false) return;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key.slice(0, 2) === "on") node.addEventListener(key.slice(2), value);
+      else if (key in node && key !== "list") node[key] = value;
+      else node.setAttribute(key, value);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var child = arguments[i];
+      if (child === null || child === undefined || child === false) continue;
+      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function daysFromToday(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
+    if (!m) return null;
+    var then = new Date(+m[1], +m[2] - 1, +m[3]), now = new Date();
+    now = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((then - now) / 86400000);
+  }
+  function niceDate(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
+    if (!m) return text || "";
+    return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  function say(message, bad) {
+    notice.textContent = message || "";
+    notice.hidden = !message;
+    notice.className = bad ? "bad" : "";
+  }
+  function statusOf(job) { return STATUS[(job.status || "").toLowerCase()] ? (job.status || "").toLowerCase() : "shortlisted"; }
+
+  // ---------- saving ----------
+  function save(path, data, replace) {
+    if (!db || !state.loaded) return;
+    var ref = db.doc(path);
+    writes[path] = (writes[path] || Promise.resolve()).then(function () {
+      return replace ? ref.set(data) : ref.update(data);
+    }).then(function () { if (notice.className === "bad") say(""); }, function (error) {
+      if (error && error.code === "invalid_argument") {
+        state.canSave = false;
+        say("You can look at this page but not change it.", true);
+      } else {
+        say("That didn't save. Check your connection and try again.", true);
+      }
+    });
+  }
+  function setStatus(job, status) {
+    var change = { status: status };
+    if (status === "applied" && !job.applied) change.applied = today();
+    var was = statusOf(job);
+    if ((was === "interview" || was === "offer") && status !== "interview" && status !== "offer") change.reached_interview = true;
+    save("jobs/" + job.id, change);
+  }
+
+  // ---------- "say this to Claude" ----------
+  function sayThis(prompt) {
+    var button = el("button", { class: "btn", type: "button", text: "Copy", onclick: function () {
+      var done = function (ok) { button.textContent = ok ? "Copied" : "Press and hold the text to copy"; };
+      try { navigator.clipboard.writeText(prompt).then(function () { done(true); }, function () { done(false); }); }
+      catch (e) { done(false); }
+    } });
+    return el("div", { class: "say" }, el("p", {}, "Say this to Claude: ", el("q", { text: prompt })), button);
+  }
+
+  // ---------- jobs view ----------
+  function jobChips(job) {
+    var status = statusOf(job), chips = [];
+    var since = daysFromToday(job.applied), due = daysFromToday(job.deadline), next = daysFromToday(job.next_step_date);
+    if (status === "applied" && since !== null) {
+      var age = -since;
+      if (age >= 21) chips.push(["No word in " + plural(age, "day"), "warn"]);
+      else chips.push(["Applied " + (age <= 0 ? "today" : plural(age, "day") + " ago"), ""]);
+    }
+    if ((status === "shortlisted" || status === "drafting") && due !== null) {
+      if (due < 0) chips.push(["Deadline passed", "crit"]);
+      else if (due <= 7) chips.push([due === 0 ? "Due today" : "Due in " + plural(due, "day"), due <= 2 ? "crit" : "warn"]);
+    }
+    if (STATUS[status][1] !== "closed" && job.next_step) {
+      var when = next === null ? "" : next < 0 ? " (overdue)" : next === 0 ? " (today)" : " (" + niceDate(job.next_step_date) + ")";
+      chips.push(["Next: " + job.next_step + when, next !== null && next < 0 ? "crit" : ""]);
+    }
+    return chips;
+  }
+  function jobCard(job) {
+    var status = statusOf(job), group = STATUS[status][1];
+    var chips = el("div", { class: "chips" }, el("span", { class: "chip" + (group === "live" ? " good" : ""), text: STATUS[status][0] }));
+    jobChips(job).forEach(function (chip) { chips.appendChild(el("span", { class: "chip " + chip[1], text: chip[0] })); });
+    var card = el("details", { class: "card s-" + group, open: !!state.open[job.id], ontoggle: function () {
+      if (card.open) state.open[job.id] = 1; else delete state.open[job.id];
+      if (card.open && !card.querySelector(".body")) card.appendChild(jobBody(job));
+    } },
+      el("summary", {},
+        el("span", { class: "title", text: job.title || "Untitled job" }),
+        el("span", { class: "where", text: [job.company, job.location].filter(Boolean).join(" · ") }),
+        chips));
+    if (card.open) card.appendChild(jobBody(job));
+    return card;
+  }
+  function jobBody(job) {
+    var status = statusOf(job), id = "j-" + job.id;
+    var choices = el("div", { class: "choices", role: "group", "aria-label": "Where this job stands" });
+    Object.keys(STATUS).forEach(function (key) {
+      choices.appendChild(el("button", { type: "button", id: id + "-" + key.replace(" ", "-"), text: STATUS[key][0], "aria-pressed": String(key === status),
+        disabled: !state.canSave, onclick: function () { if (key !== status) setStatus(job, key); } }));
+    });
+    var facts = el("dl", { class: "facts" });
+    [["Pay", job.pay], ["Deadline", niceDate(job.deadline)], ["Applied", niceDate(job.applied)], ["Contact", job.contact],
+     ["Sent", job.files_sent]].forEach(function (fact) {
+      if (fact[1]) { facts.appendChild(el("dt", { text: fact[0] })); facts.appendChild(el("dd", { text: String(fact[1]) })); }
+    });
+    if (/^https:\/\//i.test(job.link || "")) {
+      facts.appendChild(el("dt", { text: "Posting" }));
+      facts.appendChild(el("dd", {}, el("a", { href: job.link, target: "_blank", rel: "noopener noreferrer", text: "Open the job posting" })));
+    }
+    var reqs = Array.isArray(job.requirements) ? job.requirements : [], list = null;
+    if (reqs.length) {
+      list = el("ul", { class: "reqs" });
+      reqs.forEach(function (req) {
+        var rating = RATING_LABEL[String(req.rating || "").toLowerCase()];
+        list.appendChild(el("li", {},
+          el("span", { class: "skill" }, String(req.skill || ""), " ",
+            el("small", { text: String(req.type || "").toLowerCase() === "preferred" ? "nice to have" : "required" })),
+          rating ? el("span", { class: "chip " + rating[1], text: rating[0] }) : null));
+      });
+    }
+    var label = (job.title || "this") + " job" + (job.company ? " at " + job.company : "");
+    var prompt = status === "shortlisted" || status === "drafting"
+      ? "Write a resume and cover letter for the " + label + "."
+      : status === "interview" ? "Help me get ready for my interview for the " + label + "."
+      : reqs.length ? null : "Look at the " + label + " in my tracker and fill in what they ask for.";
+    return el("div", { class: "body" },
+      el("div", {}, el("h3", { text: "Where does this one stand?" }), choices),
+      el("div", { class: "row" },
+        el("label", { class: "f" }, "Next step",
+          el("input", { type: "text", id: id + "-next", value: job.next_step || "", disabled: !state.canSave, maxLength: 200,
+            placeholder: "Follow up with the recruiter", onchange: function (e) {
+              if (e.target.value !== (job.next_step || "")) save("jobs/" + job.id, { next_step: e.target.value }); } })),
+        el("label", { class: "f" }, "By when",
+          el("input", { type: "date", id: id + "-when", value: job.next_step_date || "", disabled: !state.canSave,
+            onchange: function (e) {
+              if (e.target.value !== (job.next_step_date || "")) save("jobs/" + job.id, { next_step_date: e.target.value }); } }))),
+      facts.children.length ? facts : null,
+      list ? el("div", {}, el("h3", { text: "What they ask for" }), list) : null,
+      el("label", { class: "f" }, "Your notes",
+        el("textarea", { id: id + "-notes", value: job.notes || "", disabled: !state.canSave, maxLength: 4000,
+          onchange: function (e) { if (e.target.value !== (job.notes || "")) save("jobs/" + job.id, { notes: e.target.value }); } })),
+      prompt ? sayThis(prompt) : null);
+  }
+  function addForm() {
+    var form = el("form", { onsubmit: function (e) {
+      e.preventDefault();
+      var title = state.draft.title.trim(), company = state.draft.company.trim(), link = state.draft.link.trim();
+      if (!title || !company) return say("Add the job title and the company first.", true);
+      if (link && !/^https:\/\//i.test(link)) return say("The link should start with https://", true);
+      var top = 0;
+      state.jobs.forEach(function (job) { var m = /^J(\d+)$/.exec(job.id); if (m) top = Math.max(top, +m[1]); });
+      var id = "J" + String(top + 1).padStart(3, "0");
+      say("");
+      db.doc("jobs/" + id).get().then(function (found) {
+        if (found.exists) return say("Your list just changed. Press Add this job again.", true);
+        state.draft = { title: "", company: "", link: "" };
+        state.open[id] = 1;
+        save("jobs/" + id, { title: title, company: company, link: link, status: "shortlisted", requirements: [] }, true);
+      }, function () { say("That didn't save. Check your connection and try again.", true); });
+    } });
+    [["title", "Job title", "text"], ["company", "Company", "text"], ["link", "Link to the posting (optional)", "url"]].forEach(function (f) {
+      form.appendChild(el("label", { class: "f" }, f[1], el("input", { type: f[2], id: "add-" + f[0], value: state.draft[f[0]],
+        maxLength: 500, oninput: function (e) { state.draft[f[0]] = e.target.value; } })));
+    });
+    form.appendChild(el("button", { class: "btn primary", type: "submit", text: "Add this job",
+      disabled: !state.live || !state.canSave }));
+    return el("details", { class: "add", open: !!(state.draft.title || state.draft.company || state.draft.link) },
+      el("summary", { text: "Add a job yourself" }), form);
+  }
+  function renderJobs() {
+    if (!state.jobs.length) {
+      view.appendChild(el("div", { class: "empty" },
+        el("p", { text: "No jobs here yet. When Claude finds openings for you, they show up on this page." }),
+        sayThis("Find jobs that match my plan.")));
+    }
+    GROUPS.forEach(function (group) {
+      var jobs = state.jobs.filter(function (job) { return STATUS[statusOf(job)][1] === group[0]; });
+      if (!jobs.length) return;
+      jobs.sort(function (a, b) { return (b.applied || b.id || "") < (a.applied || a.id || "") ? -1 : 1; });
+      var cards = el("div", { class: "cards" });
+      jobs.forEach(function (job) { cards.appendChild(jobCard(job)); });
+      view.appendChild(el("section", { class: "group" },
+        el("h2", {}, group[1], " ", el("span", { text: String(jobs.length) })), cards));
+    });
+    view.appendChild(addForm());
+  }
+
+  // ---------- skill gaps view ----------
+  function renderGaps() {
+    var lanes = [];
+    state.jobs.forEach(function (job) { if (job.lane && lanes.indexOf(job.lane) < 0) lanes.push(job.lane); });
+    if (lanes.indexOf(state.lane) < 0) state.lane = "";
+    var result = computeGaps(state.jobs, { lane: state.lane, includePassed: state.includePassed });
+    var filters = el("div", { class: "filters" });
+    if (lanes.length > 1) {
+      var select = el("select", { id: "gap-lane", "aria-label": "Kind of job", onchange: function (e) { state.lane = e.target.value; render(); } },
+        el("option", { value: "", text: "All kinds of job" }));
+      lanes.sort().forEach(function (lane) { select.appendChild(el("option", { value: lane, text: lane, selected: lane === state.lane })); });
+      filters.appendChild(select);
+    }
+    filters.appendChild(el("label", {}, el("input", { type: "checkbox", id: "gap-passed", checked: state.includePassed,
+      onchange: function (e) { state.includePassed = e.target.checked; render(); } }), "Count jobs I skipped too"));
+    view.appendChild(filters);
+    if (!result.total) {
+      view.appendChild(el("div", { class: "empty" },
+        el("p", { text: "Nothing to count yet. This fills in once you've applied to a few jobs and Claude has noted what each one asks for." })));
+      return;
+    }
+    view.appendChild(el("p", { class: "hint", text: "Based on " + plural(result.total, "job") +
+      (state.includePassed ? " you applied to or skipped. " : " you applied to. ") +
+      (result.interviews ? result.interviews + " led to an interview." : "None has led to an interview yet.") +
+      (result.total < 5 ? " That's a small number, so treat these as early signs." : "") }));
+    var any = false;
+    [["consistent", "Keeps coming up"], ["emerging", "Starting to show"], ["oneoff", "Seen once"]].forEach(function (group) {
+      var rows = result.groups[group[0]];
+      if (!rows.length) return;
+      any = true;
+      var cards = el("div", { class: "cards" });
+      rows.forEach(function (row) {
+        var detail = [row.required ? "Required in " + row.required : "Only ever a nice-to-have"];
+        if (row.interviews) detail.push("you still got an interview at " + row.interviews);
+        cards.appendChild(el("div", { class: "gap-row " + group[0] },
+          el("div", { class: "top" }, el("span", { class: "name", text: row.skill }),
+            el("span", { class: "count", text: "short in " + row.short + " of " + result.total })),
+          el("div", { class: "bar" }, el("i", { style: "width:" + Math.round(100 * row.short / result.total) + "%" })),
+          el("small", { text: detail.join(", ") })));
+      });
+      view.appendChild(el("section", { class: "group" }, el("h2", {}, group[1], " ", el("span", { text: String(rows.length) })), cards));
+    });
+    if (!any) view.appendChild(el("div", { class: "empty" }, el("p", { text: "No gaps so far. You met what these jobs asked for." })));
+    view.appendChild(el("p", { class: "hint", text: "A skill showing up here doesn't mean it cost you a job. It means it's asked for often." }));
+    view.appendChild(sayThis("What skills keep coming up that I don't have?"));
+  }
+
+  // ---------- to learn view ----------
+  function renderPlan() {
+    if (!state.plan.length) {
+      view.appendChild(el("div", { class: "empty" },
+        el("p", { text: "Nothing here yet. When Claude suggests what to learn or do next, it shows up on this page." }),
+        sayThis("What skills keep coming up that I don't have?")));
+      return;
+    }
+    var cards = el("div", { class: "cards" });
+    state.plan.forEach(function (item) {
+      var current = String(item.status || "suggested").toLowerCase();
+      var choices = el("div", { class: "choices", role: "group", "aria-label": "Progress" });
+      PLAN_STATUS.forEach(function (option) {
+        choices.appendChild(el("button", { type: "button", id: "u-" + item.id + "-" + option[0].replace(" ", "-"), text: option[1], "aria-pressed": String(option[0] === current),
+          disabled: !state.canSave, onclick: function () { if (option[0] !== current) save("upskill/" + item.id, { status: option[0] }); } }));
+      });
+      var facts = el("dl", { class: "facts" });
+      [["Do this", item.action], ["You'll have", item.proof], ["Cost and time", item.cost_time], ["Aim for", niceDate(item.target_date)],
+       ["Seen in", item.seen_in]].forEach(function (fact) {
+        if (fact[1]) { facts.appendChild(el("dt", { text: fact[0] })); facts.appendChild(el("dd", { text: String(fact[1]) })); }
+      });
+      cards.appendChild(el("div", { class: "gap-row" }, el("span", { class: "name", text: item.skill || "Untitled" }), facts, choices));
+    });
+    view.appendChild(cards);
+  }
+
+  // ---------- drawing ----------
+  function summary() {
+    if (!state.loaded) return;
+    var count = function (list) { return state.jobs.filter(function (job) { return list.indexOf(statusOf(job)) >= 0; }).length; };
+    var parts = [plural(state.jobs.length, "job"), count(["applied"]) + " waiting to hear",
+                 plural(count(["interview"]), "interview"), plural(count(["offer"]), "offer")];
+    document.getElementById("summary").textContent = state.jobs.length ? parts.join(" · ") : "Your job search, in one place.";
+  }
+  var pressing = false;
+  function settle() { setTimeout(function () { pressing = false; if (state.dirty && !busy()) render(); }, 0); }
+  addEventListener("pointerdown", function () { pressing = true; }, true);
+  addEventListener("pointerup", settle, true);
+  addEventListener("pointercancel", settle, true);
+  function busy() {
+    if (pressing) return true;
+    var active = document.activeElement;
+    return !!active && view.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && active.type !== "checkbox";
+  }
+  function render() {
+    state.dirty = false;
+    var focused = document.activeElement && document.activeElement.id;
+    draw();
+    var again = focused && document.getElementById(focused);
+    if (again && again !== document.activeElement) again.focus({ preventScroll: true });
+  }
+  function draw() {
+    summary();
+    TABS.forEach(function (tab) { document.getElementById("tab-" + tab).setAttribute("aria-selected", String(tab === state.tab)); });
+    view.textContent = "";
+    if (!state.loaded) return;
+    if (state.tab === "gaps") renderGaps(); else if (state.tab === "plan") renderPlan(); else renderJobs();
+  }
+  function refresh() { if (busy()) state.dirty = true; else render(); }
+  view.addEventListener("focusout", function () { setTimeout(function () { if (state.dirty && !busy()) render(); }, 0); });
+  function showTab(tab, fromHash) {
+    state.tab = TABS.indexOf(tab) >= 0 ? tab : "jobs";
+    if (!fromHash && location.hash !== "#" + state.tab) { try { history.replaceState(null, "", "#" + state.tab); } catch (e) { location.hash = state.tab; } }
+    render();
+  }
+  TABS.forEach(function (tab) { document.getElementById("tab-" + tab).addEventListener("click", function () { showTab(tab); }); });
+  addEventListener("hashchange", function () { showTab(location.hash.slice(1), true); });
+
+  // ---------- data ----------
+  function rows(snapshot) {
+    return snapshot.docs.map(function (doc) { var data = Object.assign({}, doc.data()); data.id = doc.id; return data; });
+  }
+  function connect(store) {
+    db = store;
+    if (!db) {
+      document.getElementById("summary").textContent = "Your job search, in one place.";
+      return say("Open this page inside Claude to see and update your jobs.", true);
+    }
+    var slow = setTimeout(function () { say("Can't reach your jobs yet. Still trying."); }, 10000);
+    var seen = {};
+    var ready = function (name, snapshot) {
+      if (!snapshot.metadata || !snapshot.metadata.fromCache) seen[name] = 1;
+      if (seen.jobs && !state.live) { state.live = state.loaded = true; clearTimeout(slow); if (notice.className !== "bad") say(""); }
+      else if (snapshot.docs.length) { state.loaded = true; }  // show a saved copy while the live one loads
+    };
+    var failed = function () { clearTimeout(slow); say("This page lost its connection to your jobs. Close it and open it again from Claude.", true); };
+    db.collection("jobs").onSnapshot(function (snapshot) { state.jobs = rows(snapshot); ready("jobs", snapshot); refresh(); }, failed);
+    db.collection("upskill").onSnapshot(function (snapshot) { state.plan = rows(snapshot); ready("upskill", snapshot); refresh(); }, failed);
+  }
+  // Inside the Claude desktop app, the page can be installed with its own window and icon.
+  function offerInstall(desktop) {
+    var button = document.getElementById("install");
+    if (!desktop || !desktop.install) return;
+    Promise.resolve(desktop.install.state()).then(function (current) {
+      if (current !== "available") return;
+      button.hidden = false;
+      button.onclick = function () {
+        Promise.resolve(desktop.install.request()).then(function () { button.hidden = true; },
+          function () { say("It wasn't added. You can keep using this page here."); });
+      };
+    }).catch(function () {});
+  }
+  function start(saved) {
+    saved = saved || {};
+    if (saved.draft) state.draft = saved.draft;
+    (saved.open || []).forEach(function (id) { state.open[id] = 1; });
+    showTab(saved.tab || location.hash.slice(1), true);
+    var api = window.claude;
+    if (!api || !api.use) return connect(null);
+    api.use("db").then(connect, function () { connect(null); });
+    api.use("desktop").then(offerInstall, function () {});
+  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function () { return { tab: state.tab, open: Object.keys(state.open), draft: state.draft }; });
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>

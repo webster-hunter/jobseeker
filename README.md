@@ -58,15 +58,28 @@ Not sure what to ask? Say "Help me with my job search" and tap a choice.
 
 ## Where your information is kept
 
-Claude keeps three private documents in your Claude account. You'll find them under **Artifacts**:
+Claude keeps three private things in your Claude account. You'll find them under **Artifacts**:
 
 - **Jobseeker career record:** everything you've done
 - **Jobseeker plan:** the job titles, places and companies you're aiming for
-- **Jobseeker tracker:** the jobs you've found and applied to
+- **Jobseeker tracker:** a page showing the jobs you've found and applied to
 
 You can open and edit any of them yourself. If you type a new line into your career record, Claude picks it up next time.
 
 Keep them to yourself. Together they show your whole job search, so don't share them, especially with a work account.
+
+## Your job tracker page
+
+Say "Set up my job tracker" and Claude makes a page you can open any time. No typing needed:
+
+- **Tap a job** to say where it stands: applied, interview, offer and so on.
+- **Add a next step or a note** right on the card.
+- **Skill gaps** shows what employers keep asking for that you don't have yet.
+- **To learn** keeps track of what Claude suggested.
+
+Claude sees whatever you change, and you see whatever Claude adds.
+
+**Want it as its own app?** Open the page in the Claude desktop app and press **Put this on my computer**. It gets its own icon, like any other program. If you don't see the button, your version of Claude doesn't offer it, and the page works the same without it.
 
 ## Good to know
 
@@ -134,12 +147,13 @@ Copy the two folders in `skills/` into `~/.claude/skills/`. Then run `pip instal
 | `references/scout-brief.md` | The prompt each parallel search helper gets |
 | `references/review-brief.md` | The checklist for the honesty review |
 | `skills/jobseeker-agent/scripts/` | `build_application.py` checks claims and builds documents. `merge_leads.py` combines search results |
+| `skills/jobseeker-agent/assets/jobseeker-tracker.html` | The tracker page. Raise its version number when you change it, so existing users get the update |
 | `skills/jobseeker-upskill/` | Gap analysis instructions and `analyze_gaps.py` |
 | `skills/*/evals/` | Behavior tests: a prompt, input files for a made-up person, and statements a good answer must satisfy |
 | `tests/` | Tests for the scripts |
 | `dist/` | The built files people download |
 
-`storage.md` and `tracker-format.md` exist in both skills, and the copies must match. A test checks this.
+`storage.md` and `tracker-format.md` exist in both skills, and the copies must match. The tracker page and `analyze_gaps.py` must count skill gaps the same way. Tests check both.
 
 ```
 pip install -r requirements.txt

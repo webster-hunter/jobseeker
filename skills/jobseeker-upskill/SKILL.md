@@ -28,11 +28,13 @@ Ratings were made on the day of each application, so they can be out of date.
 
 ## 3. Count
 
-Make fresh working copies of the two tracker sheets, as `storage.md` describes, then run:
+Save a fresh working copy of the tracker's jobs, as `storage.md` describes, then run:
 
 ```
-python scripts/analyze_gaps.py applications.csv requirements.csv
+python scripts/analyze_gaps.py jobs.json
 ```
+
+If the tracker is in CSV files, pass `applications.csv requirements.csv` instead. The tracker page's "Skill gaps" tab uses the same counting rules, so the two always agree.
 
 Use the script instead of counting by eye, which goes wrong past a handful of jobs. By default it counts only jobs actually applied to. Options:
 
@@ -87,7 +89,7 @@ Keep it short, in this order:
 4. **Skip for now.**
 5. **What this rests on:** number of jobs, how many were left out, and the dates covered.
 
-Then offer to add the recommendations to the "Upskill plan" sheet of the tracker. On later runs, read that sheet first and ask how those items went.
+Then offer to add the recommendations to the tracker, where they show under "To learn". On later runs, read those first and ask how they went.
 
 ## Talking with the user
 

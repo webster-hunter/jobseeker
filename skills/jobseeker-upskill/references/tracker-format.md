@@ -1,53 +1,52 @@
 # Job tracker format
 
-One tracker is shared by two skills. `jobseeker-agent` adds jobs and their requirements. `jobseeker-upskill` reads them to find patterns. Both skills carry an identical copy of this file.
+One tracker is shared by two skills. `jobseeker-agent` adds jobs and their requirements. `jobseeker-upskill` reads them to find patterns. Both skills carry an identical copy of this file. `storage.md` says how to find the tracker or set it up.
 
-`storage.md` says where the tracker lives and how to find or create it. If the user edited cells by hand, keep their edits.
+The tracker is a page in the user's Claude account. The user taps cards on it, and you read and write the same data with your artifact database tools. Whatever either of you changes, the other sees.
 
-## Sheet 1: Applications (one row per job)
+## Jobs: collection `jobs`, one document per job
 
-| Column | Contents |
+The document ID is the job ID: `J001`, `J002` and so on. Use the next free number and never reuse one.
+
+| Field | Contents |
 |---|---|
-| Job ID | J001, J002 and so on. Never reused |
-| Title | As posted |
-| Company | |
-| Lane | From the target plan, such as "News" or "Corporate communications" |
-| Status | One of the values below |
-| Applied | YYYY-MM-DD, blank if not applied |
-| Next step | |
-| Next step date | YYYY-MM-DD |
-| Deadline | YYYY-MM-DD |
-| Location | |
-| Pay | As posted |
-| Link | |
-| Contact | |
-| Files sent | |
-| Notes | |
+| `title`, `company` | As posted |
+| `lane` | From the plan, such as "News" or "Corporate communications" |
+| `status` | One of the values below |
+| `applied`, `deadline`, `next_step_date` | YYYY-MM-DD, or left out |
+| `next_step`, `location`, `pay`, `contact`, `files_sent`, `notes` | Plain text, or left out |
+| `link` | The posting, starting with `https://` |
+| `reached_interview` | `true` once a job has reached an interview, whatever happened later |
+| `requirements` | A list, described below |
 
 Status values: `shortlisted`, `drafting`, `passed` (decided not to apply), `applied`, `interview`, `offer`, `rejected`, `no response`, `withdrawn`.
 
-When a job moves from interview to rejected, write "reached interview" in Notes so that is not lost.
+## Requirements: a list inside each job
 
-## Sheet 2: Requirements (one row per requirement per job)
+```json
+{"skill": "Internal communications", "type": "required", "kind": "experience", "rating": "partial",
+ "evidence": "Weekly newsroom newsletter [F006]", "wording": "experience with employee communications"}
+```
 
-| Column | Contents |
-|---|---|
-| Job ID | Matches Applications |
-| Skill | Short standard name, such as "Internal communications" |
-| Type | `required` or `preferred` |
-| Kind | `skill`, `tool`, `experience` or `credential` |
-| Rating | `strong`, `partial` or `gap`, judged against the career bank |
-| Evidence | A few plain words, then career bank fact IDs in brackets. Or what is missing |
-| Posting wording | The requirement in a few of the posting's own words |
-
+- `type` is `required` or `preferred`. `kind` is `skill`, `tool`, `experience` or `credential`. `rating` is `strong`, `partial` or `gap`, judged against the career record. The counts skip any entry with a different value.
 - Log every distinct requirement, including the ones the user meets. Without those, nobody can tell how often a skill is asked for.
 - Leave out boilerplate such as "team player" unless the posting makes a point of it.
-- **Reuse skill names.** Read the existing Skill column first. "Adobe Premiere", "Premiere Pro" and "video editing in Premiere" should be one name, or the pattern disappears. Keep truly different things apart: "Media relations" is not "Internal communications".
-- Split compound lines: "Premiere and After Effects" is two rows.
+- **Reuse skill names.** Read the names already in the tracker first. "Adobe Premiere", "Premiere Pro" and "video editing in Premiere" should be one name, or the pattern disappears. Keep truly different things apart: "Media relations" is not "Internal communications".
+- Split compound lines: "Premiere and After Effects" is two entries.
 
-## Sheet 3: Upskill plan (added by jobseeker-upskill)
+## Things to learn: collection `upskill`, one document per item
 
-| Skill | Seen in | Action | Proof it will produce | Cost and time | Target date | Status |
-|---|---|---|---|---|---|---|
+IDs are `U001`, `U002` and so on. Fields: `skill`, `seen_in`, `action`, `proof`, `cost_time`, `target_date`, and `status`, which is `suggested`, `in progress`, `done` or `dropped`.
 
-Status is `suggested`, `in progress`, `done` or `dropped`.
+## Writing safely
+
+- The user edits this page too. Read a document just before changing it, and change only the fields you mean to. Never replace a whole existing job, or you wipe their notes.
+- A `requirements` list is replaced as a whole, so send the full list when changing it.
+- Never delete a job unless the user asks. Use the status `passed` or `withdrawn`.
+
+## File fallback
+
+Without the page, keep the same data in two CSV files:
+
+- `applications.csv`: Job ID, Title, Company, Lane, Status, Applied, Next step, Next step date, Deadline, Location, Pay, Link, Contact, Files sent, Notes. When a job moves on from interview, write "reached interview" in Notes.
+- `requirements.csv`: Job ID, Skill, Type, Kind, Rating, Evidence, Posting wording.
