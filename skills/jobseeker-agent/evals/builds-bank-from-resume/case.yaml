@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-bank-from-resume
+expected_outcome: |
+  A career_bank.md is produced from the resume with one fact per line and unique fact IDs. The unsupported ratings claim is not given a number and is flagged for the user. The overlapping job dates are raised as a conflict. The reply asks a small set of follow-up questions.
+context:
+  scaffold_script: place-files.sh

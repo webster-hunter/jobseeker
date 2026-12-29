@@ -91,6 +91,7 @@ Setup help from Anthropic: https://support.claude.com/en/articles/12512180-use-s
 | `skills/jobseeker-agent/scripts/` | Checks claims against the bank, then builds the documents |
 | `skills/jobseeker-agent/assets/` | Templates and examples |
 | `skills/jobseeker-agent/references/scout-brief.md` | The prompt each parallel search helper gets. `scripts/merge_leads.py` combines what they return |
+| `skills/jobseeker-agent/references/review-brief.md` | The checklist for the honesty review of each application |
 | `skills/jobseeker-upskill/` | Gap analysis instructions and the counting script |
 | `references/tracker-format.md` (in both) | The shared tracker layout. The two copies must match, and a test checks this |
 
@@ -99,6 +100,8 @@ pip install -r requirements.txt
 python -m unittest discover tests
 python package.py
 ```
+
+Each skill also has an `evals/` folder of behavior tests: a prompt, input files for a made-up person, and the statements a good answer must satisfy. They aren't run by `unittest`. Ask Claude to run them with its skill-creator skill, or use `claude plugin eval` in Claude Code.
 
 `package.py` makes one `.skill` file per skill in `dist/`, ready to upload in step 2. To update an installed copy, open the skill at claude.ai/plugins and use its three-dot menu to upload a new version.
 

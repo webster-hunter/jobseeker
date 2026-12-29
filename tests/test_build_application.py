@@ -42,6 +42,19 @@ class BuildTest(unittest.TestCase):
             for suffix in (".docx", ".txt"):
                 self.assertTrue((self.dir / "out" / (doc["file_name"] + suffix)).exists())
 
+    def test_claim_sheet_pairs_lines_with_facts(self):
+        self.assertEqual(self.build(self.resume).returncode, 0)
+        sheet = (self.dir / "out" / (self.resume["file_name"] + "_claim_check.md")).read_text()
+        self.assertIn("| Trained 4 new producers on writing, timing and control room procedure. "
+                      "| F003: Trained four new producers |", sheet)
+        self.assertNotIn("interview)", sheet)  # source notes stay out
+
+    def test_claim_sheet_flags_lines_without_facts(self):
+        letter = json.loads((SKILL / "assets/example_letter.json").read_text())
+        self.assertEqual(self.build(letter).returncode, 0)
+        sheet = (self.dir / "out" / (letter["file_name"] + "_claim_check.md")).read_text()
+        self.assertIn("NO FACTS", sheet)
+
     def test_blocks_number_not_in_bank(self):
         self.bullet()["text"] = "Trained 9 new producers."
         self.assert_blocked("9 not in the cited facts")

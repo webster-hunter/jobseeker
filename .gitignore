@@ -6,6 +6,10 @@ applications*.csv
 requirements*.csv
 !tests/data/*.csv
 /output/
+*_claim_check.md
+scout_*.json
+!tests/data/scouts/*.json
+evals/results/
 *.docx
 *.pdf
 !skills/jobseeker-agent/assets/career_bank_template.md
@@ -14,3 +18,4 @@ dist/
 __pycache__/
 .venv/
 .DS_Store
+!skills/*/evals/*/files/*

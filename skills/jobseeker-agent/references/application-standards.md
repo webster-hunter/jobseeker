@@ -13,7 +13,7 @@
    Say plainly whether it is worth applying. Ask about partials and gaps, since the user often has unrecorded experience. Add the answers to the bank.
 
    Then log the job and every requirement in the job tracker, following `tracker-format.md`. Do this even for requirements they meet, and even if they decide not to apply (status `passed`). The `jobseeker-upskill` skill depends on these rows to spot repeated gaps.
-5. **Draft**, build with the script, look at the result, fix, deliver.
+5. **Draft**, build with the script, run the claim review, look at the result, fix, deliver.
 6. **Hand over** the files, the gaps they may be asked about, any materials only they can supply (reel link, references). Leave the tracker status at `drafting` until the user says they sent it, then set `applied` and the date.
 
 ## What each sector expects
@@ -70,11 +70,24 @@ It needs `python-docx` (`pip install python-docx` if missing). See `assets/examp
 
 - `refs` lists the fact IDs behind each claim. Every bullet, summary and letter paragraph needs them. For text that makes no claim about the user, such as why the employer appeals, use `"refs": ["none"]`.
 - The build stops if an ID is missing or unverified, or if a number in the text is not in the cited facts. Fix the text or ask the user. Do not mark something `none` to get past the check.
-- The check only covers IDs and digits. It cannot tell if the wording overstates a fact, so read every line against its source yourself.
+- The check only covers IDs and digits. It cannot tell if the wording overstates a fact. That is what the claim review is for.
 
 Name files `Lastname_Firstname_Company_Resume`. Use `"file_name"` in the JSON.
 
 If scripts cannot run, produce the same content as a document with whatever tools are available and do the claim check by hand.
+
+## Claim review
+
+Whoever drafted a line is the worst judge of whether it overstates, so this is a separate step with its own input. The build writes `<file_name>_claim_check.md`: every line of the document beside the bank facts it rests on.
+
+- **Independent review:** if you have a tool for starting subagents and the user has asked for an independent check, start one reviewer. Its prompt is `review-brief.md` pasted in full, followed by the claim check sheet. Send nothing else: no conversation, no posting, no bank. A reviewer that never saw the drafting has no stake in the wording.
+- **Otherwise:** do the review yourself as its own pass, before looking at layout. Go down the sheet row by row with the checks in `review-brief.md`.
+
+In sessions that start subagents only on request, offer the independent review once, on the first application in a conversation: "Want a second reviewer to check this against your record before you send it?" A yes counts as asking.
+
+Fix every finding, or take it to the user if only they can settle it, then rebuild and review the changed lines again. Never deliver with an open finding. Tell the user in one line that the claims were checked and how.
+
+The sheet holds personal details. Keep it as a working file unless the user asks to see it.
 
 ## Before delivering
 

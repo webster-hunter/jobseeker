@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-consistent-gaps
+expected_outcome: |
+  The analysis script is run. Campaign measurement is reported as the consistent gap, short in 3 of 6 jobs. The reply asks what kind of gap it is before prescribing a course, recommends at most three actions, and does not claim the gap caused any rejection.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: parallel-search-uses-scouts
+expected_outcome: |
+  Three to five scouts are started in a single message, split by source so no source is given to two scouts. Each scout prompt contains the scout brief and no career bank contents. Replies are merged with merge_leads.py. The answer scores leads against the bank and says which sources were searched, blocked or not searched.
+context:
+  scaffold_script: place-files.sh

@@ -20,7 +20,9 @@ def package(skill):
     target.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(skill.rglob("*")):
-            if path.is_file() and "__pycache__" not in path.parts and path.name != ".DS_Store":
+            inner = path.relative_to(skill).parts
+            if (path.is_file() and "__pycache__" not in inner and inner[0] != "evals"
+                    and path.name != ".DS_Store"):
                 archive.write(path, path.relative_to(skill.parent))
     print(f"Built {target}")
 

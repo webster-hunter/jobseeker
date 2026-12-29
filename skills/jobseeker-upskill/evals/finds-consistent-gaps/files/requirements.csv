@@ -1,0 +1,14 @@
+Job ID,Skill,Type,Kind,Rating,Evidence,Posting wording
+J001,Campaign measurement,required,skill,gap,,measure campaigns
+J001,campaign  measurement,preferred,skill,partial,,report on results
+J002,Campaign Measurement,required,skill,gap,,
+J003,Campaign measurement,preferred,skill,partial,,
+J004,After Effects,required,tool,gap,,
+J005,After Effects,preferred,tool,partial,,
+J006,Live production,required,skill,strong,F002,
+J005,Live production,required,skill,strong,F002,
+J003,SharePoint,preferred,tool,gap,,
+J007,SharePoint,required,tool,gap,,
+J008,After Effects,required,tool,gap,,
+J099,Mystery,required,skill,gap,,
+J006,Bad row,required,skill,maybe,,

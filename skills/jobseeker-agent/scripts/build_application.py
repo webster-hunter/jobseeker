@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an application against the career bank, then build .docx, .txt and .pdf.
+"""Check an application against the career bank, then build .docx, .txt, .pdf and a claim check sheet.
 
 Usage: python build_application.py content.json --bank career_bank.md --out output/
 Exit codes: 0 built, 1 claim check failed, 2 bad input.
@@ -70,7 +70,8 @@ def claims(doc):
 
 
 def check(doc, facts):
-    problems, unchecked = [], []
+    """Return (problems, unchecked labels, rows for the claim check sheet)."""
+    problems, unchecked, rows = [], [], []
     for where, text, refs in claims(doc):
         label = f"[{where}] \"{text[:70]}\""
         if not refs:
@@ -78,6 +79,7 @@ def check(doc, facts):
             continue
         if refs == ["none"]:
             unchecked.append(label)
+            rows.append((where, text, "NO FACTS. This line must say nothing about the person's history."))
             continue
         source = ""
         for ref in refs:
@@ -90,7 +92,22 @@ def check(doc, facts):
         extra = numbers(text) - numbers(source, spelled=True)
         if source and extra:
             problems.append(f"{label}: number(s) {', '.join(sorted(extra))} not in the cited facts")
-    return problems, unchecked
+        rows.append((where, text, " / ".join(f"{r}: {facts[r]['text'].strip()}" for r in refs if r in facts)))
+    return problems, unchecked, rows
+
+
+def build_claim_sheet(doc, rows):
+    def cell(value):
+        return value.replace("|", "/").replace("\n", " ")
+    lines = [
+        f"# Claim check: {doc['file_name']}", "",
+        "Each line of the document beside the career record facts it rests on. A line passes only if",
+        "the facts fully support it: same role, same scale, same numbers, nothing added.", "",
+        "| Row | Where | Line in the document | Facts it rests on |", "|---|---|---|---|",
+    ]
+    lines += [f"| {n} | {cell(where)} | {cell(text)} | {cell(source)} |"
+              for n, (where, text, source) in enumerate(rows, 1)]
+    return "\n".join(lines) + "\n"
 
 
 def add_link(paragraph, label, url):
@@ -255,7 +272,7 @@ def main():
         fail('"file_name" may use only letters, digits, dot, dash and underscore')
 
     try:
-        problems, unchecked = check(doc, load_bank(args.bank))
+        problems, unchecked, rows = check(doc, load_bank(args.bank))
     except (KeyError, TypeError, AttributeError) as error:
         fail(f"{args.content} does not match the example format ({error!r}). See the assets folder.")
     if problems:
@@ -275,8 +292,10 @@ def main():
     build_docx(doc, docx_path)
     txt_path = args.out / f"{doc['file_name']}.txt"
     txt_path.write_text(build_txt(doc), encoding="utf-8")
+    sheet_path = args.out / f"{doc['file_name']}_claim_check.md"
+    sheet_path.write_text(build_claim_sheet(doc, rows), encoding="utf-8")
     pdf = build_pdf(docx_path, args.out)
-    print(f"Built {docx_path}\nBuilt {txt_path}")
+    print(f"Built {docx_path}\nBuilt {txt_path}\nBuilt {sheet_path} (review it before delivering)")
     print(f"Built {pdf}" if pdf else "No PDF made (LibreOffice unavailable). Export one from the .docx.")
 
 

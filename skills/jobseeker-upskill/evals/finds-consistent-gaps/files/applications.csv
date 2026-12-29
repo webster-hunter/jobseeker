@@ -1,0 +1,10 @@
+Job ID,Title,Company,Lane,Status,Applied,Notes
+J001,Internal Comms Specialist,Example Health,Comms,rejected,2026-10-01,reached interview
+J002,Comms Specialist,Example University,Comms,applied,2026-10-05,
+J003,Comms Manager,Example Utility,Comms,no response,2026-10-09,
+J004,Corporate Video Producer,Example Bank,Video,interview,2026-10-12,
+J005,Video Producer,Example Agency,Video,rejected,2026-10-15,
+J006,Senior Producer,WEXA,News,applied,2026-10-20,
+J007,Content Strategist,Example Co,Comms,passed,,
+J008,News Producer,WEXB,News,shortlisted,,
+J009,Producer,WEXC,News,applied,2026-10-22,
