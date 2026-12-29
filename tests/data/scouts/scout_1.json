@@ -1,0 +1,11 @@
+{"scout": "companies", "searched": ["Example Health careers"], "leads": [
+ {"title": "News Producer", "company": "WEXA", "location": "Columbus, OH", "url": "https://wexa.example.com/jobs/a", "employer_url": "https://wexa.example.com/jobs/a", "posted": "2026-12-21", "status": "open", "source": "careers"},
+
+ {"title": "Internal Communications Specialist", "company": "Example Health, Inc.", "location": "Columbus, OH",
+  "url": "https://careers.example.org/jobs/123/", "employer_url": "https://careers.example.org/jobs/123/",
+  "posted": "2026-12-20", "pay": null, "status": "open", "source": "Example Health careers",
+  "must_haves": ["3 years writing", "internal newsletters", "video scripting"]},
+ {"title": "Video Producer", "company": "Example Bank", "location": "Remote", "url": "https://bank.example.com/j?id=7",
+  "employer_url": "https://bank.example.com/j?id=7", "posted": "2026-09-01", "status": "open", "source": "careers"},
+ {"title": "Missing company", "url": "https://x.example.com/1"}
+], "unreadable": []}

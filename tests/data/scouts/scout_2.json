@@ -1,0 +1,15 @@
+Here are my results:
+```json
+{"scout": "comms boards", "searched": ["PRSA Jobcenter", "Ragan"], "leads": [
+ {"title": "News Producer", "company": "WEXA", "location": "Columbus, OH", "url": "https://wexa.example.com/jobs/b", "employer_url": "https://wexa.example.com/jobs/b", "posted": "2026-12-23", "status": "open", "source": "TVJobs"},
+
+ {"title": "Internal Communications Specialist", "company": "Example Health", "location": "Columbus, Ohio",
+  "url": "https://jobs.board.example/9981", "employer_url": null, "posted": null, "pay": "$62,000 to $70,000",
+  "status": "open", "source": "PRSA Jobcenter", "must_haves": ["3 years writing"]},
+ {"title": "Media Relations Specialist", "company": "Example University", "location": "Dayton, OH",
+  "url": "https://jobs.board.example/9990", "employer_url": null, "posted": "last week", "pay": null,
+  "status": "unconfirmed", "source": "Ragan", "must_haves": []},
+ {"title": "Video Producer", "company": "Example Bank", "location": "Remote", "url": "https://bank.example.com/j?id=8",
+  "employer_url": "https://bank.example.com/j?id=8", "posted": "2026-12-22", "status": "open", "source": "PRSA"}
+], "unreadable": [{"source": "LinkedIn", "reason": "login required", "search": "internal communications Columbus"}]}
+```

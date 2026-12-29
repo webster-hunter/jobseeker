@@ -41,16 +41,56 @@ For any other field, run "[field] job board" and "[field] professional associati
 
 ## Search method
 
-1. Take titles, markets, companies and search terms from `target_plan.md`. If there is no plan, ask for title, place and any deal breakers.
-2. Search in this order: target companies' careers pages, niche boards, then general boards.
-3. Vary titles. "News Producer", "Newscast Producer" and "Content Producer" can be the same job.
-4. Open each promising result and check it on the employer's own site. Aggregators keep dead listings up.
-5. Drop duplicates, anything past its deadline, and anything that hits a deal breaker.
-6. Score, rank and present.
+Search is the stage that can run in parallel. Each source can be searched without knowing about the others, and the pages are bulky while the useful result is a few lines. So when the session allows it, hand the sources to scouts (subagents) that run at the same time. Keep this conversation for the parts that need judgment: scoring against the career bank and talking with the user.
 
-**Know the limits and say so.** Web search sees only part of what is posted. LinkedIn, Indeed and members-only boards often block automated reading. When a board cannot be read, give the user its address and the exact search string to paste, and ask them to send back links or text. Do not present a partial search as complete, and do not try to get around a login or a block.
+### 1. Plan
 
-Never list a job you have not opened. Mark a posting "not confirmed open" if the employer's page could not be checked.
+Take titles, markets, companies and search terms from `target_plan.md`. If there is no plan, ask for title, place and any deal breakers. List the sources: target companies' careers pages, the niche boards for their lanes, sector boards, and general boards.
+
+### 2. Choose a mode
+
+- **Parallel:** you have a tool for starting subagents and three or more sources to cover.
+- **Sequential:** anything else. Follow the Method in `scout-brief.md` yourself, source by source, and record results in the same JSON format so step 5 still works.
+
+Some sessions start subagents only when the user asks for them. If yours does and they have not asked, search sequentially and mention once that they can ask for a parallel search.
+
+A single company or board is not worth splitting. Starting scouts has a cost, and it pays back only across several sources.
+
+### 3. Split the sources
+
+- Split by source, never by title. Each source goes to exactly one scout, and that scout tries every title there. Splitting by title sends several scouts to the same site and returns the same jobs several times.
+- Use three to five scouts. A typical split: target company careers pages (two scouts if there are more than eight companies), niche boards for the main lane, niche boards for the second lane, sector and general boards.
+- Give a scout at most six boards or eight company sites. Past that, it runs long and its results get thin.
+- Give each scout only what it needs to search: titles, locations, exclusions and the date limit. Do not send the career bank, the user's name or pay expectations. Scouts do not score, and personal details should travel no further than the work requires.
+
+### 4. Launch
+
+- Start every scout in a single message so they run at the same time. Starting them one after another is a sequential search with extra overhead.
+- Each scout's prompt is the brief from `scout-brief.md`, pasted in full, with its assignment filled in. Paste it rather than pointing to the file.
+- If you can choose a model for scouts, a smaller and faster one is fine. The work is reading pages and copying fields.
+- While scouts run, do not search their sources yourself.
+
+### 5. Collect
+
+Save each scout's reply as its own file, then merge:
+
+```
+python scripts/merge_leads.py scout_1.json scout_2.json scout_3.json
+```
+
+The script removes duplicates found by more than one scout, drops postings older than 45 days, and lists unreadable sources and bad data. Use it instead of merging by eye.
+
+If a scout fails or returns something the script cannot read, run that scout once more. If it fails again, report its sources as not searched.
+
+### 6. Judge
+
+Score the merged leads against the career bank, using the must-haves each scout recorded. Open a posting yourself only when a top lead needs a closer look.
+
+Then tell the user what was covered: which sources were searched, which blocked you, and which were not searched at all.
+
+**Know the limits and say so.** Web search sees only part of what is posted. LinkedIn, Indeed and members-only boards often block automated reading. For every unreadable source, give the user its address and the exact search to paste, and ask them to send back links or text. Do not present a partial search as complete, and do not try to get around a login or a block.
+
+Never list a job that nobody opened. Mark a lead "not confirmed open" if its status is `unconfirmed`.
 
 ## Scoring
 

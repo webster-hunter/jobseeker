@@ -42,7 +42,7 @@ When it's done, Claude gives you a file called `career_bank.md`. **Download it a
 | You want | Say something like |
 |---|---|
 | A plan | "Based on my career bank, what should I do next? I'm torn between staying in news and moving to corporate communications." |
-| Openings | "Find jobs that match my target plan." |
+| Openings | "Find jobs that match my target plan. Search the boards in parallel." |
 | An application | "Write a resume and cover letter for this job: [link]" |
 | An honest check | "Is this one worth applying to? [link]" |
 | To update a job | "I applied to the hospital job today." or "I got an interview at Channel 5." |
@@ -62,6 +62,7 @@ Tell Claude when you apply, hear back or get an interview. The skill gap check g
 
 ## Good to know
 
+- **Searches can run in parallel.** If your Claude can start helper agents, asking it to "search in parallel" sends several off to different job boards at once. If it can't, it searches one board at a time and the results are the same.
 - **Some job sites block Claude.** LinkedIn, Indeed and members-only boards often can't be read. Claude will give you a search to paste in yourself. If a job link won't open, paste the description text.
 - **It won't make things up.** Resume claims must come from your bank, and the numbers are checked automatically. Still read every line before you send it.
 - **Test your work sample links** in a private browser window, and make sure you're allowed to share the footage.
@@ -89,6 +90,7 @@ Setup help from Anthropic: https://support.claude.com/en/articles/12512180-use-s
 | `skills/jobseeker-agent/references/` | One guide per stage: career bank, career paths, job boards, application standards |
 | `skills/jobseeker-agent/scripts/` | Checks claims against the bank, then builds the documents |
 | `skills/jobseeker-agent/assets/` | Templates and examples |
+| `skills/jobseeker-agent/references/scout-brief.md` | The prompt each parallel search helper gets. `scripts/merge_leads.py` combines what they return |
 | `skills/jobseeker-upskill/` | Gap analysis instructions and the counting script |
 | `references/tracker-format.md` (in both) | The shared tracker layout. The two copies must match, and a test checks this |
 
