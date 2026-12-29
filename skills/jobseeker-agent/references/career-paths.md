@@ -41,11 +41,11 @@ In a career change, the skills often fit but the words do not. Change the vocabu
 
 | Their words | For a reader in another field |
 |---|---|
-| Closed the store on weekends | Ran the closing shift: cash, staff and security |
-| Taught five sections of ninth grade | Planned and led daily sessions for 150 people |
-| Was on call for outages | Diagnosed urgent failures under time pressure |
+| Closed the store on weekends | Responsible for end-of-day closing on weekends |
+| Taught five sections of ninth grade | Planned and taught lessons for five groups |
+| Was on call for outages | Responded to urgent system failures outside normal hours |
 
-Do not overtranslate. "Managed" implies direct reports unless it says what was managed. Name the likely objections to the change early, and what would answer them.
+Do not overtranslate, and do not add a number or a duty the record does not have. "Managed" implies direct reports unless it says what was managed. Name the likely objections to the change early, and what would answer them.
 
 ## Plan format
 

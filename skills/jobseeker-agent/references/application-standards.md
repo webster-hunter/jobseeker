@@ -29,7 +29,7 @@ General conventions for the United States. Research other countries: photos, len
 | Schools | 1 to 2 pages | Header, certifications, experience, education | Lesson samples if asked | Usually expected |
 | Trades, hospitality and retail | 1 page | Header, licenses and tickets, experience, skills | Photos of work for some trades | Often not needed |
 | Government | As the posting states. Often longer and very literal | Match the announcement's wording. Include hours and dates if asked | As requested | As requested |
-| University staff | 1 to 2 pages | As corporate | Portfolio | Usually expected |
+| University staff | 1 to 2 pages | Header, summary, experience, skills, education | If the role calls for it | Usually expected |
 | Academic teaching or research | CV, no page limit | Education, positions, teaching, publications or creative work, service, awards | As requested | Yes, plus statements if asked |
 
 "CV" means a full academic record in the United States and usually a two-page resume in the UK and Ireland. Check which one is meant.
