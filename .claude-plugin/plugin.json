@@ -1,6 +1,7 @@
 {
   "name": "jobseeker",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "license": "MIT",
   "description": "A career agent for news producers and media people: builds a career record, plans next moves, finds openings, writes applications, and spots skill gaps.",
   "repository": "https://github.com/webster-hunter/jobseeker",
   "keywords": ["jobs", "career", "resume", "media"]

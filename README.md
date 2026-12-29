@@ -170,3 +170,7 @@ Run `package.py`, raise the version in `.claude-plugin/plugin.json`, and commit 
 Career records, plans, trackers and finished documents are ignored by git. Keep real personal details out of the tests and examples too.
 
 Job board details were last checked in December 2026.
+
+## License
+
+[MIT](LICENSE). You can use, change and share this freely, as long as you keep the license notice.

@@ -49,7 +49,8 @@ def main():
                   [(p, p.relative_to(skill.parent).as_posix()) for p in skill_files(skill)])
     manifest = ROOT / ".claude-plugin" / "plugin.json"
     name = json.loads(manifest.read_text(encoding="utf-8"))["name"]
-    entries = [(manifest, ".claude-plugin/plugin.json"), (ROOT / "README.md", "README.md")]
+    entries = [(manifest, ".claude-plugin/plugin.json"), (ROOT / "README.md", "README.md"),
+               (ROOT / "LICENSE", "LICENSE")]
     entries += [(p, p.relative_to(ROOT).as_posix()) for skill in skills for p in skill_files(skill)]
     write_zip(ROOT / "dist" / f"{name}.plugin", entries)
 
