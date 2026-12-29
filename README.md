@@ -1,15 +1,15 @@
-# Media Career Agent
+# Jobseeker
 
 Two Claude skills that work like a career agent for news producers and media people.
 
-**media-career-agent** can:
+**jobseeker-agent** can:
 
 1. **Remember your career.** It turns resumes and a short interview into a "career bank" of your work, education and activities.
 2. **Plan your next move.** It suggests job titles you qualify for, markets to look in, and companies to watch.
 3. **Find openings.** It searches industry job boards and employers' own sites, then ranks what it finds.
 4. **Write applications.** Give it a job link or description and it writes a matching resume, cover letter or CV.
 
-**suggested-upskill** looks across the jobs you've applied to, finds the skills and experience you keep falling short on, and suggests what's worth doing about them.
+**jobseeker-upskill** looks across the jobs you've applied to, finds the skills and experience you keep falling short on, and suggests what's worth doing about them.
 
 Claude won't apply for you or message anyone. You review and send everything yourself.
 
@@ -56,7 +56,7 @@ Whenever Claude gives you an updated file, delete the old version from your proj
 - `career_bank.md`: everything you've done
 - `target_plan.md`: titles, markets and companies you're aiming for
 
-Your **job tracker** is different. Claude keeps it as a private spreadsheet in your account, called "Job tracker", so there's nothing to download. You can open and edit it yourself. Don't share it: it shows your whole job search.
+Your **job tracker** is different. Claude keeps it as a private spreadsheet in your account, called "Jobseeker tracker", so there's nothing to download. You can open and edit it yourself. Don't share it: it shows your whole job search.
 
 Tell Claude when you apply, hear back or get an interview. The skill gap check gets useful at around five applications and better after ten.
 
@@ -70,14 +70,14 @@ Tell Claude when you apply, hear back or get an interview. The skill gap check g
 
 ## If something goes wrong
 
-- **Claude ignores a skill:** check it's switched on, then name it, such as "Use the suggested-upskill skill".
+- **Claude ignores a skill:** check it's switched on, then name it, such as "Use the jobseeker-upskill skill".
 - **No tracker spreadsheet:** if your account can't make one, Claude keeps the tracker as two CSV files. Add those to your project like the others.
 - **Claude doesn't remember you:** make sure you're in the project and `career_bank.md` is in its files, or attach it to the chat.
 - **No Word or PDF file:** check the setting in step 1.
 
 ## Using Claude Code instead
 
-Unzip both skills into `~/.claude/skills/` so that `~/.claude/skills/media-career-agent/SKILL.md` and `~/.claude/skills/suggested-upskill/SKILL.md` exist, then run `pip install python-docx`. LibreOffice is optional and adds PDF output. Your files are kept in `~/career/`.
+Unzip both skills into `~/.claude/skills/` so that `~/.claude/skills/jobseeker-agent/SKILL.md` and `~/.claude/skills/jobseeker-upskill/SKILL.md` exist, then run `pip install python-docx`. LibreOffice is optional and adds PDF output. Your files are kept in `~/jobseeker/`.
 
 Setup help from Anthropic: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 
@@ -85,11 +85,11 @@ Setup help from Anthropic: https://support.claude.com/en/articles/12512180-use-s
 
 | Path | What it is |
 |---|---|
-| `skills/media-career-agent/SKILL.md` | Main instructions and honesty rules |
-| `skills/media-career-agent/references/` | One guide per stage: career bank, career paths, job boards, application standards |
-| `skills/media-career-agent/scripts/` | Checks claims against the bank, then builds the documents |
-| `skills/media-career-agent/assets/` | Templates and examples |
-| `skills/suggested-upskill/` | Gap analysis instructions and the counting script |
+| `skills/jobseeker-agent/SKILL.md` | Main instructions and honesty rules |
+| `skills/jobseeker-agent/references/` | One guide per stage: career bank, career paths, job boards, application standards |
+| `skills/jobseeker-agent/scripts/` | Checks claims against the bank, then builds the documents |
+| `skills/jobseeker-agent/assets/` | Templates and examples |
+| `skills/jobseeker-upskill/` | Gap analysis instructions and the counting script |
 | `references/tracker-format.md` (in both) | The shared tracker layout. The two copies must match, and a test checks this |
 
 ```

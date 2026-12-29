@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "skills/suggested-upskill/scripts/analyze_gaps.py"
+SCRIPT = ROOT / "skills/jobseeker-upskill/scripts/analyze_gaps.py"
 DATA = ROOT / "tests" / "data"
 
 
@@ -56,7 +56,7 @@ class AnalyzeTest(unittest.TestCase):
 
     def test_tracker_format_copies_match(self):
         copies = [ROOT / "skills" / s / "references/tracker-format.md"
-                  for s in ("media-career-agent", "suggested-upskill")]
+                  for s in ("jobseeker-agent", "jobseeker-upskill")]
         self.assertEqual(copies[0].read_text(), copies[1].read_text())
 
 

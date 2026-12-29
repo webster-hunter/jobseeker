@@ -8,7 +8,7 @@ requirements*.csv
 /output/
 *.docx
 *.pdf
-!skills/media-career-agent/assets/career_bank_template.md
+!skills/jobseeker-agent/assets/career_bank_template.md
 
 dist/
 __pycache__/

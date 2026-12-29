@@ -12,7 +12,7 @@
 
    Say plainly whether it is worth applying. Ask about partials and gaps, since the user often has unrecorded experience. Add the answers to the bank.
 
-   Then log the job and every requirement in the job tracker, following `tracker-format.md`. Do this even for requirements they meet, and even if they decide not to apply (status `passed`). The `suggested-upskill` skill depends on these rows to spot repeated gaps.
+   Then log the job and every requirement in the job tracker, following `tracker-format.md`. Do this even for requirements they meet, and even if they decide not to apply (status `passed`). The `jobseeker-upskill` skill depends on these rows to spot repeated gaps.
 5. **Draft**, build with the script, look at the result, fix, deliver.
 6. **Hand over** the files, the gaps they may be asked about, any materials only they can supply (reel link, references). Leave the tracker status at `drafting` until the user says they sent it, then set `applied` and the date.
 

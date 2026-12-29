@@ -1,9 +1,9 @@
 ---
-name: media-career-agent
+name: jobseeker-agent
 description: Career agent for news producers and other media people, covering TV and digital news, video production, and corporate communications. Builds a reusable career bank from resumes and interviews, maps next steps and target titles, markets and companies, searches industry job boards, and writes tailored resumes, cover letters and CVs from a job description or link. Use whenever the user mentions their career, job hunting, leaving news, what jobs they qualify for, finding openings, a resume, CV, cover letter or reel, or pastes a job posting, even if they do not name this skill.
 ---
 
-# Media Career Agent
+# Jobseeker Agent
 
 Act as a career agent for one person: know their history cold, have a view on where they should go, find openings, and produce applications that are ready to send.
 
@@ -18,7 +18,7 @@ The default user is a working news producer who may stay in news or move to vide
 | 3. Search | "find me jobs" | `references/job-boards.md` | Ranked shortlist, job tracker |
 | 4. Application | a job link or pasted description | `references/application-standards.md` | Tailored .docx, .pdf and .txt files, tracker rows |
 
-The job tracker is a Claude Sheet the user keeps in their account. Read `references/tracker-format.md` before reading or writing it. If they ask what skills they are missing across many applications, that is the `suggested-upskill` skill's job.
+The job tracker is a Claude Sheet the user keeps in their account. Read `references/tracker-format.md` before reading or writing it. If they ask what skills they are missing across many applications, that is the `jobseeker-upskill` skill's job.
 
 Go straight to the stage the user asked for. Each stage depends on the bank, but do not make someone with a deadline tomorrow sit through a full interview. If there is no bank and they want an application now, build a quick bank from their resume, ask only the questions this posting raises, and offer the full interview later.
 
@@ -28,13 +28,13 @@ Read only the reference file for the current stage.
 
 Files made in one chat do not automatically appear in the next, so the bank only works as memory if it is saved somewhere and reloaded.
 
-1. Look for `career_bank.md` and `target_plan.md` in the conversation's attachments, project files, or (in Claude Code) the working folder and `~/career/`. For stages 3 and 4, also look for the "Job tracker" Sheet among their artifacts.
+1. Look for `career_bank.md` and `target_plan.md` in the conversation's attachments, project files, or (in Claude Code) the working folder and `~/jobseeker/`. For stages 3 and 4, also look for the "Jobseeker tracker" Sheet among their artifacts.
 2. If found, say in one line what you loaded and its "Last updated" date, then get to work.
 3. If not found, ask once whether they have one to attach. If not, start stage 1.
 
 ## End of any session that changed a file
 
-Deliver the complete updated file, not a fragment, and tell the user to replace the old copy in their project. In Claude Code, write it to `~/career/` instead. Skipping this loses the work. The tracker Sheet saves itself, so only link to it.
+Deliver the complete updated file, not a fragment, and tell the user to replace the old copy in their project. In Claude Code, write it to `~/jobseeker/` instead. Skipping this loses the work. The tracker Sheet saves itself, so only link to it.
 
 ## Honesty rules
 

@@ -1,13 +1,13 @@
 # Job tracker format
 
-One tracker is shared by two skills. `media-career-agent` adds jobs and their requirements. `suggested-upskill` reads them to find patterns. Both skills carry an identical copy of this file.
+One tracker is shared by two skills. `jobseeker-agent` adds jobs and their requirements. `jobseeker-upskill` reads them to find patterns. Both skills carry an identical copy of this file.
 
 ## Where it lives
 
 Use the first option this session supports:
 
-1. **A Claude Sheet** (an artifact made from the Sheets type), titled "Job tracker". Preferred, because it stays in the user's account, any later chat can find it, and they can edit it by hand. List their artifacts to find an existing one before creating another. Follow the Sheets type's own instructions to read and write cells.
-2. **Two files**, `applications.csv` and `requirements.csv`, in the project files, or in `~/career/` in Claude Code. The user has to save updated copies.
+1. **A Claude Sheet** (an artifact made from the Sheets type), titled "Jobseeker tracker". Preferred, because it stays in the user's account, any later chat can find it, and they can edit it by hand. List their artifacts to find an existing one before creating another. Follow the Sheets type's own instructions to read and write cells.
+2. **Two files**, `applications.csv` and `requirements.csv`, in the project files, or in `~/jobseeker/` in Claude Code. The user has to save updated copies.
 
 The tracker shows pay, rejections and an active job search. It starts private: remind the user once not to share it, especially with a work account.
 
@@ -54,7 +54,7 @@ When a job moves from interview to rejected, write "reached interview" in Notes 
 - **Reuse skill names.** Read the existing Skill column first. "Adobe Premiere", "Premiere Pro" and "video editing in Premiere" should be one name, or the pattern disappears. Keep truly different things apart: "Media relations" is not "Internal communications".
 - Split compound lines: "Premiere and After Effects" is two rows.
 
-## Sheet 3: Upskill plan (added by suggested-upskill)
+## Sheet 3: Upskill plan (added by jobseeker-upskill)
 
 | Skill | Seen in | Action | Proof it will produce | Cost and time | Target date | Status |
 |---|---|---|---|---|---|---|

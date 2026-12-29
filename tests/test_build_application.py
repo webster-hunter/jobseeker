@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "media-career-agent"
+SKILL = ROOT / "skills" / "jobseeker-agent"
 BANK = ROOT / "tests" / "sample_bank.md"
 
 
